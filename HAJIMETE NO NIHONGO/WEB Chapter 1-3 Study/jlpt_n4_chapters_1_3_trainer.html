@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N4 · Hajimete no Nihongo (Ch 1–3)</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f2f0ea;
+      --surface-hover: #ebe8e0;
+      --text: #1c2026;
+      --text-muted: #5f6672;
+      --border: #e4e0d6;
+      --accent: #b83b32;
+      --accent-hover: #9c2f27;
+      --accent-soft: #f9ecea;
+      --indigo: #2b4c7e;
+      --indigo-soft: #eaf0f7;
+      --ok: #1b7a52;
+      --ok-soft: #e6f5ee;
+      --err: #c0392b;
+      --err-soft: #fceceb;
+      --shadow: 0 10px 30px rgba(28, 32, 38, 0.06);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --font: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body.dark {
+      --bg: #121417;
+      --surface: #1c1f24;
+      --surface-soft: #252932;
+      --surface-hover: #2d323d;
+      --text: #eef0f4;
+      --text-muted: #98a1b0;
+      --border: #313641;
+      --accent: #e06a61;
+      --accent-hover: #eb7f76;
+      --accent-soft: rgba(224, 106, 97, 0.14);
+      --indigo: #739ad4;
+      --indigo-soft: rgba(115, 154, 212, 0.15);
+      --ok: #4cc28b;
+      --ok-soft: rgba(76, 194, 139, 0.14);
+      --err: #ef776e;
+      --err-soft: rgba(239, 119, 110, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(184, 59, 50, 0.22);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .pill-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-toggle button.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    /* Card & Screens */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 18px 15px; }
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Setup */
+    .setup-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .setup-head h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .setup-head p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--indigo);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .link-btn:hover {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+    }
+
+    .section { margin-bottom: 20px; }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .val-badge {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Chapter pills */
+    .seg-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      flex: 1;
+      min-width: 68px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .seg-btn:hover { border-color: var(--indigo); background: var(--surface-soft); }
+    .seg-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    .seg-btn.accent.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Mode cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .mode-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    .mode-title { font-size: 0.93rem; font-weight: 700; }
+    .mode-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Conditional Sub-options */
+    .sub-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px dashed var(--accent);
+      animation: fadeUp 0.18s ease;
+    }
+
+    .sub-panel.visible { display: block; }
+
+    .sub-panel .seg-btn {
+      font-size: 0.82rem;
+      padding: 9px 10px;
+    }
+
+    /* Slider */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .slider-bound {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.1s ease;
+      box-shadow: 0 6px 16px rgba(184, 59, 50, 0.22);
+    }
+
+    .primary-btn:hover { background: var(--accent-hover); }
+    .primary-btn:active { transform: translateY(1px); }
+
+    .secondary-btn {
+      padding: 10px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--indigo);
+      background: var(--surface-soft);
+    }
+
+    .stats-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag.indigo {
+      background: var(--indigo-soft);
+      border-color: transparent;
+      color: var(--indigo);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .q-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .q-badges {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .q-prompt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .q-main {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .q-main.sentence {
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .q-sub-reading {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .q-cue {
+      font-size: 0.85rem;
+      color: var(--indigo);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 560px) {
+      .q-main { font-size: 1.65rem; }
+      .q-main.sentence { font-size: 1.12rem; }
+    }
+
+    .blank-slot {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-bottom: 2.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95em;
+    }
+
+    .hint-area {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hint-btn {
+      border: none;
+      background: transparent;
+      color: var(--indigo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hint-text {
+      display: none;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .hint-text.show { display: block; }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--surface-soft);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .opt-btn.correct .opt-num { background: var(--ok); color: #fff; }
+
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: var(--err);
+    }
+
+    .opt-btn.wrong .opt-num { background: var(--err); color: #fff; }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Explanation */
+    .exp-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      animation: fadeUp 0.18s ease;
+    }
+
+    .exp-box.show { display: block; }
+
+    .exp-head {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-head.ok { color: var(--ok); }
+    .exp-head.err { color: var(--err); }
+
+    .exp-body {
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-jp {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid var(--indigo);
+    }
+
+    .exp-jp.filled {
+      border-left-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .exp-note {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .quiz-footer .primary-btn {
+      width: auto;
+      min-width: 170px;
+      padding: 12px 22px;
+    }
+
+    /* Summary */
+    .summary-hero {
+      text-align: center;
+      padding: 12px 10px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 5px solid var(--accent);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .summary-rank {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .summary-stats {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .summary-actions button { flex: 1; min-width: 150px; }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--border);
+    }
+
+    .review-item.ok { border-left-color: var(--ok); }
+    .review-item.err { border-left-color: var(--err); }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .review-q { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+    .review-ans { font-size: 0.84rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+    .review-ans strong { color: var(--text); }
+
+    /* Modal Dictionary Browser */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.56);
+      z-index: 100;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 { font-size: 1.05rem; font-weight: 800; }
+
+    .modal-controls {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--indigo); }
+
+    .modal-select {
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 12px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dict-row {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dict-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dict-word { font-size: 1.02rem; font-weight: 800; }
+    .dict-read { font-size: 0.84rem; color: var(--indigo); font-weight: 600; margin-left: 6px; }
+    .dict-mean { font-size: 0.88rem; font-weight: 600; }
+    .dict-ex { font-size: 0.8rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">N4</div>
+        <div>
+          <div class="brand-title">JLPT N4 · Ch 1–3</div>
+          <div class="brand-sub" id="uiAppSub">419 Kosakata · Hajimete no Nihongo</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill-toggle" role="group" aria-label="Language">
+          <button type="button" id="langIdBtn" class="active">ID</button>
+          <button type="button" id="langEnBtn">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle Dark Mode" title="Dark Mode">☾</button>
+      </div>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <main class="card screen active" id="setupScreen">
+      <div class="setup-head">
+        <div>
+          <h1 id="uiSetupTitle">Pengaturan Latihan</h1>
+          <p id="uiSetupDesc">Pilih chapter, tipe soal, arah pertanyaan, dan jumlah soal.</p>
+        </div>
+        <button type="button" class="link-btn" id="openDictBtn">📖 Kamus Ringkas</button>
+      </div>
+
+      <!-- Chapter Filter -->
+      <div class="section">
+        <div class="label-row">
+          <span id="uiChapterLabel">Pilih Chapter</span>
+          <span class="val-badge" id="chapterPoolBadge">419</span>
+        </div>
+        <div class="seg-group" id="chapterGroup">
+          <button type="button" class="seg-btn active" data-ch="all" id="chBtnAll">Semua (Ch 1–3)</button>
+          <button type="button" class="seg-btn" data-ch="1">Ch 1</button>
+          <button type="button" class="seg-btn" data-ch="2">Ch 2</button>
+          <button type="button" class="seg-btn" data-ch="3">Ch 3</button>
+        </div>
+      </div>
+
+      <!-- Question Type -->
+      <div class="section">
+        <div class="label-row">
+          <span id="uiTypeLabel">Tipe Soal</span>
+        </div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-card selected" data-mode="mixed">
+            <span class="mode-title" id="uiModeMixedTitle">Campuran</span>
+            <span class="mode-desc" id="uiModeMixedDesc">Kombinasi Kanji, Arti &amp; Kalimat Kosong</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="kanji">
+            <span class="mode-title" id="uiModeKanjiTitle">Kanji ↔ Furigana</span>
+            <span class="mode-desc" id="uiModeKanjiDesc">Pilih arah bacaan atau penulisan kanji</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="meaning">
+            <span class="mode-title" id="uiModeMeaningTitle">Kosakata ↔ Arti</span>
+            <span class="mode-desc" id="uiModeMeaningDesc">Pilih arah kosakata atau terjemahan</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="blank">
+            <span class="mode-title" id="uiModeBlankTitle">Mengisi Kalimat Kosong</span>
+            <span class="mode-desc" id="uiModeBlankDesc">Lengkapi 1–3 bagian kosong pada kalimat</span>
+          </button>
+        </div>
+
+        <!-- CONDITIONAL 1: Kanji Direction -->
+        <div class="sub-panel" id="kanjiSubPanel">
+          <div class="label-row" style="margin-bottom:8px;">
+            <span id="uiKanjiDirLabel">Pilih Arah Soal</span>
+          </div>
+          <div class="seg-group" id="kanjiDirGroup">
+            <button type="button" class="seg-btn accent active" data-kdir="both" id="kdirBoth">Acak (Keduanya)</button>
+            <button type="button" class="seg-btn accent" data-kdir="k2f">Kanji → Furigana</button>
+            <button type="button" class="seg-btn accent" data-kdir="f2k">Hiragana → Kanji</button>
+          </div>
+        </div>
+
+        <!-- CONDITIONAL 2: Meaning Direction -->
+        <div class="sub-panel" id="meaningSubPanel">
+          <div class="label-row" style="margin-bottom:8px;">
+            <span id="uiMeanDirLabel">Pilih Arah Soal</span>
+          </div>
+          <div class="seg-group" id="meaningDirGroup">
+            <button type="button" class="seg-btn accent active" data-mdir="both" id="mdirBoth">Acak (Keduanya)</button>
+            <button type="button" class="seg-btn accent" data-mdir="j2m" id="mdirJ2M">Kanji/Furigana → Arti</button>
+            <button type="button" class="seg-btn accent" data-mdir="m2j" id="mdirM2J">Arti → Kanji/Furigana</button>
+          </div>
+        </div>
+
+        <!-- CONDITIONAL 3: Blank Count -->
+        <div class="sub-panel" id="blankSubPanel">
+          <div class="label-row" style="margin-bottom:8px;">
+            <span id="uiBlankCountLabel">Jumlah Bagian Kosong</span>
+            <span class="val-badge" id="blankCountBadge">1</span>
+          </div>
+          <div class="seg-group" id="blankCountGroup">
+            <button type="button" class="seg-btn accent active" data-blank="1">1 Blank</button>
+            <button type="button" class="seg-btn accent" data-blank="2">2 Blanks</button>
+            <button type="button" class="seg-btn accent" data-blank="3">3 Blanks</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiple Choice Count (2-5) -->
+      <div class="section">
+        <div class="label-row">
+          <span id="uiChoiceLabel">Jumlah Pilihan Ganda</span>
+          <span class="val-badge" id="choiceCountBadge">4</span>
+        </div>
+        <div class="seg-group" id="choiceCountGroup">
+          <button type="button" class="seg-btn" data-choices="2">2</button>
+          <button type="button" class="seg-btn" data-choices="3">3</button>
+          <button type="button" class="seg-btn active" data-choices="4">4</button>
+          <button type="button" class="seg-btn" data-choices="5">5</button>
+        </div>
+      </div>
+
+      <!-- Total Questions (5-20) -->
+      <div class="section">
+        <div class="label-row">
+          <span id="uiTotalLabel">Jumlah Soal</span>
+          <span class="val-badge" id="totalQBadge">10</span>
+        </div>
+        <div class="slider-row">
+          <span class="slider-bound">5</span>
+          <input type="range" id="totalQSlider" min="5" max="20" step="1" value="10" />
+          <span class="slider-bound">20</span>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="startBtn">Mulai Latihan</button>
+
+      <div class="stats-strip">
+        <span id="uiStripVocab">Database: Ch 1 (144) · Ch 2 (135) · Ch 3 (140)</span>
+        <span id="uiStripCloze">Bank Multi-Blank: 60 kalimat</span>
+      </div>
+    </main>
+
+    <!-- QUIZ SCREEN -->
+    <section class="card screen" id="quizScreen">
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <span id="uiProgressText">Soal 1 / 10</span>
+          <span class="tag indigo" id="uiScoreBadge">Skor: 0</span>
+        </div>
+        <button type="button" class="secondary-btn" id="backSetupBtn" style="padding:7px 12px;font-size:0.8rem;">← Pengaturan</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-box">
+        <div class="q-badges">
+          <span class="tag accent" id="qTypeBadge">KANJI → FURIGANA</span>
+          <span class="tag" id="qChBadge">Ch 1</span>
+        </div>
+        <div class="q-prompt" id="qPrompt">Pilih cara baca hiragana yang benar:</div>
+        <div class="q-main" id="qMain">最近</div>
+        <div class="q-sub-reading" id="qSubReading" style="display:none;"></div>
+        <div class="q-cue" id="qCue" style="display:none;"></div>
+        <div class="hint-area" id="hintArea" style="display:none;">
+          <button type="button" class="hint-btn" id="hintBtn">Tampilkan Terjemahan</button>
+          <div class="hint-text" id="hintText"></div>
+        </div>
+      </div>
+
+      <div class="options-list" id="optionsList"></div>
+      <div class="kbd-hint" id="uiKbdHint">Pintasan: tekan angka 1–5 untuk menjawab, Enter untuk lanjut</div>
+
+      <div class="exp-box" id="expBox">
+        <div class="exp-head" id="expHead">✓ Benar!</div>
+        <div class="exp-body" id="expBody"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button type="button" class="primary-btn" id="nextBtn" style="display:none;">Soal Berikutnya</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY SCREEN -->
+    <section class="card screen" id="summaryScreen">
+      <div class="summary-hero">
+        <div class="score-ring" id="sumPct">80%</div>
+        <div class="summary-rank" id="sumRank">すごい!</div>
+        <div class="summary-sub" id="sumSub">8 / 10 benar · Waktu: 01:12</div>
+        <div class="summary-stats" id="sumStats"></div>
+        <div class="summary-actions">
+          <button type="button" class="primary-btn" id="retryBtn">Latihan Lagi</button>
+          <button type="button" class="secondary-btn" id="retryWrongBtn" style="display:none;">Ulangi Soal Salah</button>
+          <button type="button" class="secondary-btn" id="sumSetupBtn">Kembali ke Pengaturan</button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <strong id="uiReviewTitle" style="font-size:0.95rem;">Rangkuman Jawaban</strong>
+        <div class="pill-toggle">
+          <button type="button" id="revAllBtn" class="active">Semua</button>
+          <button type="button" id="revWrongBtn">Salah Saja</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- VOCABULARY BROWSER MODAL -->
+  <div class="modal-backdrop" id="dictModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
+      <div class="modal-head">
+        <h2 id="dictTitle">Kamus Ringkas (419 Kosakata)</h2>
+        <button type="button" class="icon-btn" id="closeDictBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-controls">
+        <input type="text" class="search-input" id="dictSearch" placeholder="Cari kanji, hiragana, arti..." />
+        <select class="modal-select" id="dictChFilter">
+          <option value="all">Semua (Ch 1–3)</option>
+          <option value="1">Ch 1</option>
+          <option value="2">Ch 2</option>
+          <option value="3">Ch 3</option>
+        </select>
+      </div>
+      <div class="modal-body" id="dictBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 419 VOCABULARY ITEMS (CH 1: 144 | CH 2: 135 | CH 3: 140)
+    // =========================================================================
+    const RAW_VOCAB = `
+1|たったいま|たった今|baru saja|just (now)|電車はたった今出たところです。|Kereta baru saja berangkat.|The train just left.||
+1|いまにも|今にも|kapan saja, sebentar lagi|at any time, at any moment|空が暗くなって、今にも雨が降りそうです。|Langit menjadi gelap dan sepertinya sebentar lagi akan turun hujan.|The sky is dark, and it looks like it could rain at any moment.|Dipakai untuk hal yang tampak hampir terjadi sewaktu-waktu.|Used for something that seems likely to happen at any moment.
+1|もうすぐ|もうすぐ|sebentar lagi, segera|soon|今11時半。もうすぐランチの時間です。|Sekarang jam 11.30. Sebentar lagi waktu makan siang.|It’s now 11:30. It will be lunch time soon.||
+1|さっき / さきほど|さっき / 先ほど|tadi, baru saja|just now, a while ago|A「山下さんは？」 B「山下さんなら、さっき帰りましたよ。」|A: Di mana Yamashita-san? B: Kalau Yamashita-san, tadi sudah pulang.|A: Where is Yamashita-san? B: Yamashita-san went home just now.|先ほど lebih sopan daripada さっき.|先ほど is more polite than さっき.
+1|このごろ|この頃|akhir-akhir ini (keadaan)|recently, these days|このごろ、寒い日が多いですね。|Akhir-akhir ini banyak hari yang dingin ya.|There have been many cold days recently.|Dipakai untuk menggambarkan keadaan, bukan aksi.|Used to describe a situation, not actions.
+1|さいきん|最近|baru-baru ini, belakangan ini|recently, lately|最近、スペイン語を勉強しています。|Belakangan ini saya sedang belajar bahasa Spanyol.|I have been studying Spanish recently.|Dipakai baik untuk aksi maupun keadaan.|Used to describe actions as well as situations.
+1|このあいだ|この間|tempo hari, belum lama ini|just a while ago, the other day|A「田中さんは元気ですか。」 B「ええ。この間会いましたよ。」|A: Apa Tanaka-san sehat? B: Ya, tempo hari saya bertemu dengannya.|A: Is Tanaka-san doing well? B: Yes. I saw him just a while ago.||
+1|こんど|今度|kali ini; lain kali|this time; next time|①今度のテストはとてもむずかしかった。 ②今度、お酒を飲みに行きましょう。|① Ujian kali ini sangat sulit. ② Lain kali ayo pergi minum bersama.|① The test this time was really difficult. ② Let’s go get some drinks next time.|今度 punya dua arti: ① kali ini ② lain kali.|今度 has two meanings: ① this time/now ② next/next time.
+1|いつでも|いつでも|kapan saja|any time|A「食事するなら、いつがいいですか。」 B「私はいつでもいいですよ。」|A: Kalau mau makan, kapan yang bagus? B: Bagi saya kapan saja boleh.|A: When would be a good time for a meal? B: Any time is okay with me.||
+1|いつか|いつか|suatu saat, suatu hari nanti|some time, some day|いつか家族で世界旅行をしたいです。|Suatu hari nanti saya ingin keliling dunia bersama keluarga.|Some day, I would like to travel around the world with my family.||
+1|しょうらい|将来|masa depan (pribadi)|future|将来、医者になりたいと思っています。|Di masa depan, saya ingin menjadi dokter.|I would like to be a doctor in the future.|将来 untuk masa depan pribadi; 未来 untuk skala luas (negara/dunia).|将来 is for an individual’s future; 未来 is for a wider scale.
+1|むかし|昔|zaman dahulu, dulu|past, a long time ago|昔、ここは海でした。|Dulu tempat ini adalah laut.|In the past, here was an ocean.|昔話 (むかしばなし) = cerita rakyat / legenda.|昔話 (むかしばなし) = folk tale / legend.
+1|あるひ|ある日|suatu hari|one day|ある日、家の前に黒猫がいました。|Suatu hari ada kucing hitam di depan rumah.|One day, there was a black cat in front of the house.|Dipakai untuk satu hari tak tentu di masa lalu.|Used for an unspecified day in the past.
+1|ひるま|昼間|siang hari|daytime, day|このあたりは昼間は人が多いですが、夜はしずかです。|Sekitar sini ramai saat siang hari, tetapi sepi saat malam.|This area is full of people during the day, but it’s quiet at night.||
+1|ゆうがた|夕方|sore hari|late afternoon|夕方から強い雨が降るそうです。|Katanya mulai sore akan turun hujan deras.|I heard that there will be heavy rain in the late afternoon.||
+1|よなか|夜中|tengah malam, larut malam|late night|毎日、夜中まで勉強しています。|Setiap hari saya belajar sampai larut malam.|I study late into the night every day.|真夜中 = tengah malam tepat.|真夜中 = midnight.
+1|あした|明日|besok|tomorrow|明日の午後までにメールを送ってください。|Tolong kirim email paling lambat besok sore.|Please send the e-mail by tomorrow afternoon.|Dalam bisnis dibaca あす; sehari-hari あした.|Business: あす; casual conversation: あした.
+1|おととい|一昨日|kemarin lusa|the day before yesterday|かぜをひいて、おとといから熱があります。|Saya masuk angin dan demam sejak kemarin lusa.|I caught a cold, and have had a fever since the day before yesterday.||
+1|ゆうべ|夕べ|tadi malam|evening, last night|ゆうべ、うちでパーティーをしました。|Tadi malam kami mengadakan pesta di rumah.|I had a party at my house last night.|Sama dengan 昨日の晩・昨日の夜.|Same as 昨日の晩・昨日の夜.
+1|こんや|今夜|malam ini|tonight|今夜はとても寒いです。|Malam ini sangat dingin.|It is very cold tonight.|Sama dengan 今晩.|Same as 今晩.
+1|こんしゅう|今週|minggu ini|this week|今週は、あまりいそがしくないです。|Minggu ini tidak terlalu sibuk.|I’m not so busy this week.||
+1|こんげつ|今月|bulan ini|this month|今月、大切なテストが3つもあります。|Bulan ini ada sampai 3 ujian penting.|I have three important tests this month.||
+1|さらいしゅう|再来週|minggu depannya lagi|the week after next|来週はいそがしいので、再来週会いましょう。|Minggu depan sibuk, jadi ayo bertemu dua minggu lagi.|I’m busy next week, so let’s meet the week after next.||
+1|さらいげつ|再来月|bulan depannya lagi|the month after next|再来月から1年間ニューヨークへ行きます。|Mulai dua bulan lagi saya pergi ke New York selama 1 tahun.|I’m going to New York for a year starting from the month after next.||
+1|さらいねん|再来年|dua tahun lagi|the year after next|再来年、この国でオリンピックがあります。|Dua tahun lagi akan ada Olimpiade di negara ini.|The year after next, the Olympics will be held in this country.||
+1|おととし|一昨年|dua tahun lalu|the year before last|日本へ来たのはおととしの4月です。|Saya datang ke Jepang pada bulan April dua tahun lalu.|I came to Japan in April of the year before last.||
+1|まいしゅう|毎週|setiap minggu|every week|毎週土曜日は友だちとテニスをしています。|Setiap hari Sabtu saya bermain tenis bersama teman.|I play tennis with my friend on Saturday every week.||
+1|まいつき|毎月|setiap bulan|every month|毎月二十日にアルバイト代がもらえます。|Setiap tanggal 20 saya menerima gaji kerja paruh waktu.|I get paid for my part-time job on the 20th of every month.||
+1|まいとし|毎年|setiap tahun|every year|毎年、クリスマスに国へ帰ります。|Setiap tahun saat Natal saya pulang ke negara asal.|I return to my country on Christmas every year.||
+1|へいじつ|平日|hari kerja (Senin–Jumat)|weekday|平日は仕事がとてもいそがしいです。|Di hari kerja, pekerjaan sangat sibuk.|I’m very busy at work on weekdays.|週末 (しゅうまつ) = akhir pekan.|週末 (しゅうまつ) = weekend.
+1|さいしょ|最初|pertama, mula-mula|first, at first|最初に「あいうえお」をおぼえました。|Pertama-tama saya menghafal "aiueo".|I learned あいうえお first.||
+1|さいちゅう|最中|di tengah-tengah melakukan ~|in the middle of doing ~|テストの最中に教室を出てはいけません。|Dilarang keluar kelas di tengah-tengah ujian.|Do not leave the classroom during the test.|Menunjukkan suatu aksi sedang berlangsung.|Used for something happening in the middle of an action.
+1|さいご|最後|terakhir|last|このバスは最後に東京駅に着きます。|Bus ini akhirnya tiba di Stasiun Tokyo.|This bus will arrive at Tokyo Station last.||
+1|さきに|先に|duluan, lebih dahulu|first, before, ahead of|私はまだ仕事があるので、先に行ってください。|Saya masih ada kerjaan, jadi silakan pergi duluan.|I still have some work to do, so please go ahead of me.||
+1|おっと|夫|suami (sendiri)|husband|夫は毎日おそくまで仕事をしています。|Suami saya bekerja sampai larut setiap hari.|My husband works late every day.|Suami orang lain disebut ご主人.|Other people’s husbands are called ご主人.
+1|つま|妻|istri (sendiri)|wife|妻はカレーが大好きです。|Istri saya sangat suka kari.|My wife loves curry.|Istri orang lain disebut おくさん.|Other people’s wives are called おくさん.
+1|りょうしん|両親|orang tua|parents|両親はイギリスに住んでいます。|Orang tua saya tinggal di Inggris.|My parents live in England.||
+1|むすこ|息子|anak laki-laki (sendiri)|son|むすこは小学校からサッカーをやっています。|Anak laki-laki saya main sepak bola sejak SD.|My son has been playing soccer since elementary school.|Putra orang lain: むすこさん.|Other people’s sons: むすこさん.
+1|むすめ|娘|anak perempuan (sendiri)|daughter|むすめは勉強よりスポーツのほうが好きです。|Putri saya lebih suka olahraga daripada belajar.|My daughter likes sports more than studying.|Putri orang lain: むすめさん / おじょうさん.|Other people’s daughters: むすめさん / おじょうさん.
+1|おこさん|お子さん|anak (orang lain, sopan)|child, children|先生のお子さんは今中学生ですか。|Apakah anak guru sekarang siswa SMP?|Is your child now a junior high school student?||
+1|そふ|祖父|kakek (sendiri)|grandfather|祖父は小学校の先生でした。|Kakek saya dulunya guru SD.|My grandfather was an elementary school teacher.|Di luar keluarga gunakan おじいさん.|Outside the family use おじいさん.
+1|そぼ|祖母|nenek (sendiri)|grandmother|私は祖母が大好きです。|Saya sangat sayang nenek saya.|I love my grandmother.|Di luar keluarga gunakan おばあさん.|Outside the family use おばあさん.
+1|まご|孫|cucu|grandchild|祖父と祖母には孫が8人います。|Kakek dan nenek punya 8 cucu.|My grandfather and grandmother have eight grandchildren.|Cucu orang lain: おまごさん.|Other people’s grandchildren: おまごさん.
+1|おじ|叔父 / 伯父|paman|uncle|このおじは母の弟です。|Paman ini adalah adik laki-laki ibu saya.|This uncle is my mother’s younger brother.|叔父 = lebih muda, 伯父 = lebih tua. Orang lain: おじさん.|叔父 (younger) / 伯父 (older). Outside family: おじさん.
+1|おば|叔母 / 伯母|bibi|aunt|おばはとても料理が上手です。|Bibi saya sangat pandai memasak.|My aunt is very good at cooking.|叔母 = lebih muda, 伯母 = lebih tua. Orang lain: おばさん.|叔母 (younger) / 伯母 (older). Outside family: おばさん.
+1|しんせき|親戚|kerabat, sanak saudara|relatives|姉の結婚式に親戚がたくさん来ます。|Banyak kerabat datang ke pernikahan kakak perempuan saya.|Many of my relatives are going to attend my older sister’s wedding.|結婚式 (けっこんしき) = upacara pernikahan.|結婚式 (けっこんしき) = wedding ceremony.
+1|ペット|ペット|hewan peliharaan|pet|このアパートでペットは飼えません。|Di apartemen ini tidak boleh memelihara hewan.|You cannot have any pets in this apartment.|ペットショップ = toko hewan peliharaan.|ペットショップ = pet shop.
+1|にる|似る|mirip|to look similar to, to resemble|私は母に、姉は父に似ています。|Saya mirip ibu, kakak perempuan saya mirip ayah.|I look like my mother, and my older sister resembles my father.|Umumnya dipakai dalam bentuk 似ている.|Usually used in the form 似ている.
+1|しんぱいをかける|心配をかける|membuat khawatir|to make someone worry|両親に心配をかけてはいけません。|Jangan membuat orang tua khawatir.|You mustn’t make your parents worry.||
+1|しかる|叱る|memarahi, menegur|to scold, to rebuke|子供のとき、母によく叱られました。|Saat kecil, saya sering dimarahi ibu.|I was often scolded by my mother when I was a child.||
+1|ほめる|褒める|memuji|to praise|テストで100点をとって、父に褒められました。|Saya mendapat nilai 100 dan dipuji oleh ayah.|I got 100 points on the test, and my father praised me.||
+1|かう|飼う|memelihara (hewan)|to keep/raise (an animal)|うさぎを飼ってみたいです。|Saya ingin mencoba memelihara kelinci.|I want to own a rabbit.|飼う = memelihara hewan; 買う = membeli.|飼う = keep animals; 買う = to buy.
+1|アパート|アパート|apartemen (kecil/kayu)|apartment|今のアパートは前のところより広いです。|Apartemen sekarang lebih luas dari yang sebelumnya.|My current apartment is much more spacious than my previous place.||
+1|マンション|マンション|kondominium/apartemen beton|condominium|うちのマンションは駅から歩いて3分です。|Kondominium saya 3 menit jalan kaki dari stasiun.|My condominium is a three-minute walk from the station.|Di Jepang マンション berarti apartemen beton, bukan rumah mewah.|In Japan, マンション means a condominium building, not a mansion.
+1|やちん|家賃|uang sewa rumah|rent|来月から家賃が少し高くなります。|Mulai bulan depan sewa rumah agak naik.|Rent is going to be a little higher starting next month.||
+1|かんりにん|管理人|pengelola/penjaga gedung|custodian, building manager|マンションにはいつも管理人さんがいます。|Di kondominium selalu ada penjaga gedung.|There is always a custodian in my condominium building.||
+1|じゅうしょ|住所|alamat|address|田中さんの住所を知っていますか。|Apakah kamu tahu alamat Tanaka-san?|Do you know Tanaka-san’s address?||
+1|たてる|建てる|membangun (bangunan)|to build, to raise|将来、大きい家を建てたいです。|Kelak saya ingin membangun rumah besar.|In the future, I want to build a big house.|Transitif (～を建てる). Pasangan: 建つ.|Transitive verb; pair: 建つ.
+1|たつ|建つ|dibangun, berdiri (bangunan)|to be built|となりに大きいビルが建ちました。|Di sebelah telah berdiri gedung besar.|A big building was built next door.|Intransitif (～が建つ). Pasangan: 建てる.|Intransitive counterpart of 建てる.
+1|たてる|立てる|mendirikan/menegakkan benda|to stand (something) up|ドアのところにかさを立てておきます。|Saya menyandarkan payung berdiri di dekat pintu.|I stood my umbrella by the door.|Transitif (～を立てる). Pasangan: 立つ.|Transitive counterpart of 立つ.
+1|たつ|立つ|berdiri|to stand (up)|家の前に大きい木が立っています。|Di depan rumah berdiri sebuah pohon besar.|There is a big tree standing in front of the house.|Intransitif (～が立つ).|Intransitive verb.
+1|ひっこしする|引っ越しする|pindah rumah|moving, to move house|明日は引っ越しです。|Besok saya pindah rumah.|I’m moving tomorrow.|引っ越す juga umum dipakai.|引っ越す is also commonly used.
+1|うつす|移す|memindahkan (benda)|to move, to relocate (something)|となりの部屋にテーブルをうつしました。|Saya memindahkan meja ke kamar sebelah.|I moved the table to the room next door.|Transitif (～を移す). Pasangan: 移る.|Transitive; pair: 移る.
+1|うつる|移る|pindah, berpindah tempat|to move, to relocate|駅前のビルに郵便局がうつります。|Kantor pos pindah ke gedung depan stasiun.|The post office moves to the building in front of the station.|Intransitif (～が移る). Pasangan: 移す.|Intransitive counterpart of 移す.
+1|じたく|自宅|rumah sendiri (formal)|one’s home|これは私の自宅の電話番号です。|Ini nomor telepon rumah saya.|This is my home phone number.|Istilah formal untuk rumah sendiri.|Formal/common term for one’s own home.
+1|おたく|お宅|kediaman (orang lain, sopan)|residence, someone’s home|先生のお宅はどちらですか。|Di manakah kediaman guru?|Where is the teacher’s residence?|Bentuk sopan untuk rumah orang lain.|Polite way to refer to someone else’s home.
+1|ほうもんする|訪問する|mengunjungi|to visit|明日、友だちの家を訪問します。|Besok saya akan mengunjungi rumah teman.|Tomorrow, I am going to visit my friend’s house.||
+1|しょうたいする|招待する|mengundang|to invite, invitation|今度の週末、友だちを家に招待します。|Akhir pekan ini saya mengundang teman ke rumah.|I am going to invite my friend to my house this weekend.|招待状 (しょうたいじょう) = surat undangan.|招待状 = invitation letter.
+1|きんじょ|近所|lingkungan sekitar, tetangga|nearby area, neighborhood|近所に有名人が住んでいます。|Di sekitar sini tinggal seorang selebriti.|A famous person lives nearby.||
+1|まわり|周り|sekeliling, sekitar|around, surrounding area|家の周りにさくらの木があります。|Di sekeliling rumah ada pohon sakura.|There are cherry blossom trees around the house.||
+1|げんかん|玄関|pintu masuk/area depan rumah|entranceway (house)|げんかんにくつがたくさんあります。|Di genkan ada banyak sepatu.|There are many shoes in the entranceway.||
+1|いりぐち|入口|pintu masuk|entrance|入口で部屋の番号を押してください。|Silakan tekan nomor kamar di pintu masuk.|Please enter the room number at the entrance.|出口 = pintu keluar.|出口 = exit.
+1|かぎをかける|鍵をかける|mengunci (pintu)|to lock (a door, etc.)|出かけるときはかぎをかけてください。|Saat keluar tolong kunci pintu.|Please lock the door when you go out.||
+1|かぎがかかる|鍵がかかる|terkunci|to be locked|げんかんのドアはかぎがかかっています。|Pintu masuk depan terkunci.|The entranceway door is locked.|Intransitif: dalam keadaan terkunci.|Intransitive: the lock is engaged.
+1|かべ|壁|dinding, tembok|wall|部屋のかべを明るくしたいです。|Saya ingin membuat dinding kamar lebih terang.|I want to make the walls in the room brighter.||
+1|ろうか|廊下|lorong, koridor|hallway|このろう下の右にトイレがあります。|Di kanan koridor ini ada toilet.|There is a bathroom on the right in this hallway.||
+1|だいどころ|台所|dapur|kitchen|うちの台所は使いやすいです。|Dapur rumah saya mudah digunakan.|My kitchen is easy to use.|Pada tipe 1K, K berarti dapur.|In 1K apartments, K means kitchen.
+1|すいどう|水道|saluran air, keran air|water supply, tap|水道の水を飲んでもだいじょうぶです。|Tidak apa-apa minum air keran.|You can drink the water from the tap.||
+1|ガス|ガス|gas|gas|地震でガスが止まってしまいました。|Gas berhenti karena gempa bumi.|The gas stopped due to an earthquake.||
+1|わしつ|和室|kamar gaya Jepang|Japanese-style room|私は和室が好きです。|Saya suka kamar gaya Jepang.|I like Japanese-style rooms.|Bandingkan dengan 洋室 (kamar gaya Barat).|Compare 洋室 (Western-style room).
+1|たたみ|畳|tikar tatami|tatami mat|たたみの部屋があるアパートに住みたいです。|Saya ingin tinggal di apartemen yang punya kamar tatami.|I want to live in an apartment that has tatami mats.||
+1|おしいれ|押し入れ|lemari dinding Jepang|closet|部屋に押し入れがあると、便利です。|Kalau ada lemari oshiire di kamar, jadi praktis.|Having closets in the room is convenient.||
+1|ふとん|布団|futon, kasur lipat Jepang|futon, bed mat|私はベッドよりふとんのほうが好きです。|Saya lebih suka futon daripada tempat tidur.|I prefer a futon to a bed.||
+1|ガラス|ガラス|kaca|glass|窓ガラスをきれいにしましょう。|Mari bersihkan kaca jendela.|Let’s clean the window glass.||
+1|カーテン|カーテン|gorden, tirai|curtain|明るい色のカーテンを買います。|Saya akan membeli gorden berwarna terang.|I’m going to buy brightly colored curtains.||
+1|すみ|隅|sudut, pojok|corner, nook|部屋のすみにつくえを置いています。|Meja diletakkan di sudut kamar.|There is a desk in the corner of the room.||
+1|かぐ|家具|perabotan, furnitur|furniture|私は木の家具が好きです。|Saya suka perabotan kayu.|I like wooden furniture.||
+1|たな|棚|rak|shelf|たなにはDVDが置いてあります。|Di rak ada DVD yang diletakkan.|There are DVDs on the shelf.|本だな = rak buku.|本だな = bookshelf.
+1|くみたてる|組み立てる|merakit|to assemble|このベッドは自分で組み立ててください。|Tolong rakit tempat tidur ini sendiri.|Please assemble this bed on your own.|組み立て式 = model rakit sendiri.|組み立て式 = ready-to-assemble.
+1|ひきだし|引き出し|laci|drawer|パスポートはつくえの引き出しの中にあります。|Paspor ada di dalam laci meja.|The passport is inside the drawer in the desk.||
+1|かたづける|片付ける|merapikan, membereskan|to clean up, to tidy up|友だちが来るので、部屋を片づけました。|Karena teman mau datang, saya merapikan kamar.|My friend is coming, so I cleaned my room.|Transitif (～を片付ける). Pasangan: 片付く.|Transitive; pair: 片付く.
+1|かたづく|片付く|menjadi rapi/terbereskan|to be cleaned up, to be tidy|いつも部屋が片づいています。|Kamarnya selalu rapi.|The room is always neat and clean.|Intransitif (～が片付く).|Intransitive; pair: 片付ける.
+1|せいりする|整理する|menata, mengorganisasi|organization, to organize|つくえの上をきれいに整理してください。|Tolong rapikan dan tata bagian atas meja.|Please clean and organize the top of the desk.|整理整頓 = menjaga kerapian.|整理整頓 = keeping tidy and in order.
+1|うごかす|動かす|menggerakkan/memindahkan benda|to move, to make move|みんなで大きいテーブルを動かします。|Semuanya memindahkan meja besar bersama-sama.|Everyone moves the big table together.|Transitif. Pasangan: 動く.|Transitive; pair: 動く.
+1|うごく|動く|bergerak, beroperasi|to move, to operate|エレベーターが動いています。|Lift sedang bergerak.|The elevator is moving.|Intransitif. Pasangan: 動かす.|Intransitive; pair: 動かす.
+1|かびん|花びん|vas bunga|flower vase|家には小さい花びんしかありません。|Di rumah hanya ada vas bunga kecil.|I only have a small flower vase at home.||
+1|カレンダー|カレンダー|kalender|calendar|かわいい猫のカレンダーを買いました。|Saya membeli kalender kucing yang lucu.|I bought a cute cat calendar.||
+1|ポスター|ポスター|poster|poster|犬のポスターがほしいです。|Saya ingin poster anjing.|I want a poster of a dog.||
+1|かざる|飾る|menghias, memajang|to decorate, to display|げんかんに花を飾りたいです。|Saya ingin menghias genkan dengan bunga.|I want to decorate the entranceway with flowers.||
+1|はる|貼る|menempelkan|to post, to stick up|れいぞう庫にメモを貼っています。|Ada memo yang ditempel di kulkas.|There is a memo posted on the refrigerator.||
+1|えをかける|絵をかける|menggantung lukisan/gambar|to hang up a picture|げんかんにきれいな絵をかけました。|Saya menggantung lukisan indah di genkan.|I put up a pretty picture in the entranceway.||
+1|カレンダーがかかる|カレンダーが掛かる|tergantung (kalender)|to be hung (a calendar)|きれいなカレンダーがかかっていますね。|Ada kalender bagus yang tergantung ya.|You have a lovely calendar hanging up.||
+1|いすにかける|椅子にかける|duduk (di kursi)|to sit (in a chair)|このいすにかけてもいいですか。|Bolehkah saya duduk di kursi ini?|May I sit down in this chair?|かける khusus kursi; 座る bisa kursi/lantai.|かける is for chairs; 座る works for chairs/floor.
+1|だんぼう|暖房|pemanas ruangan|heater|今日は寒いので、暖房をつけましょう。|Hari ini dingin, ayo nyalakan pemanas.|It’s cold today, so let’s turn on the heater.|冷房 (れいぼう) = pendingin/AC.|冷房 = cooling/AC; エアコン = air conditioner.
+1|あげる|上げる|menaikkan, meningkatkan|to raise, to increase|ちょっとエアコンの温度を上げてください。|Tolong naikkan suhu AC sedikit.|Please increase the temperature of the air conditioner.|Lawan kata: 下げる (さげる) = menurunkan.|Opposite: 下げる (lower). Transitive.
+1|でんげん|電源|sumber daya / stopkontak|power outlet|この部屋は電源が少なくて、不便です。|Kamar ini stopkontaknya sedikit sehingga tidak praktis.|It is inconvenient that there are only a few power outlets in this room.||
+1|でんきをつける|電気をつける|menyalakan lampu|to turn on (a light)|部屋が暗いので、電気をつけましょう。|Kamarnya gelap, ayo nyalakan lampu.|The room is dark so let’s turn on the light.||
+1|テレビがつく|テレビが付く|menyala (TV)|to be on (the TV)|ここを押すと、テレビがつきます。|Kalau menekan sini, TV akan menyala.|If you push here, the TV will turn on.||
+1|けす|消す|mematikan, memadamkan|to turn off|教室を出るときは電気を消してください。|Saat keluar kelas tolong matikan lampu.|When you leave the classroom, please turn off the lights.|Transitif. Pasangan: 消える.|Transitive; pair: 消える.
+1|きえる|消える|padam, mati|to be turned off|電気が消えているので、田中さんは部屋にいないでしょう。|Karena lampunya mati, Tanaka-san mungkin tidak ada di kamar.|The light is off, so Tanaka-san must not be in the room.|Intransitif. Pasangan: 消す.|Intransitive counterpart of 消す.
+1|おきる|起きる|bangun tidur|to get up, to wake up|休みの日はお昼ごろ起きます。|Di hari libur saya bangun sekitar siang.|I wake up around lunchtime on my days off.||
+1|おこす|起こす|membangunkan orang|to wake someone up|毎朝、母が私を起こしてくれます。|Setiap pagi ibu membangunkan saya.|My mother wakes me up every morning.|Transitif: membangunkan seseorang.|Transitive: wake someone up.
+1|はやおきする|早起きする|bangun pagi-pagi|waking up early|毎日、早起きしています。|Setiap hari saya bangun pagi.|Every morning, I wake up early.||
+1|ねぼうする|寝坊する|kesiangan, bangun telat|sleeping in, oversleeping|お酒を飲みすぎて、寝坊しました。|Karena terlalu banyak minum alkohol, saya bangun kesiangan.|I drank too much alcohol and slept in.|朝寝坊する = kesiangan di pagi hari.|朝寝坊する = oversleep in the morning.
+1|みがく|磨く|menggosok, menyikat, memoles|to brush, to polish|1日3回、歯をみがきましょう。|Ayo sikat gigi 3 kali sehari.|Let’s brush our teeth three times a day.|歯みがきする = menyikat gigi.|歯みがきする = brush one’s teeth.
+1|ケータイ|ケータイ|ponsel, HP|cell phone|朝、ケータイをバッグに入れます。|Pagi hari saya memasukkan HP ke tas.|In the morning, I put my cell phone in the bag.|携帯電話 = ponsel; スマホ = smartphone.|携帯電話 = cell phone; スマホ = smartphone.
+1|なる|鳴る|berdering, berbunyi|to ring, to beep|ケータイが大きな音で鳴っています。|HP berdering dengan suara keras.|The cell phone is ringing loudly.|鳴く dipakai untuk suara hewan.|鳴く is used for animals.
+1|ごみ|ごみ|sampah|trash|ごみはごみ箱に入れましょう。|Ayo buang sampah ke tempat sampah.|Let’s put the trash in the trash can.|ごみ箱 = tempat sampah; 生ごみ = sampah organik.|ごみ箱 = trash can; 生ごみ = food waste.
+1|びん|瓶|botol kaca|bottle, glass bottle|このびんに何が入っていますか。|Apa isi botol kaca ini?|What’s in this bottle?||
+1|カン|缶|kaleng|can|カンは月曜日に出してください。|Tolong keluarkan sampah kaleng hari Senin.|Please take out the cans on Monday.||
+1|ペットボトル|ペットボトル|botol plastik|plastic bottle|いつもお茶のペットボトルを持っています。|Saya selalu membawa botol plastik teh.|I always have a plastic bottle of tea.||
+1|リサイクル|リサイクル|daur ulang|recycle|コートをリサイクルに出しました。|Saya mendaur ulang mantel saya.|I recycled my coat.|リサイクルショップ = toko barang bekas.|リサイクルショップ = second-hand shop.
+1|だす|出す|mengeluarkan (sampah)|to put out, to take out|けさ、ごみを出すのを忘れました。|Pagi tadi saya lupa mengeluarkan sampah.|I forgot to take out the trash this morning.||
+1|でる|出る|keluar, berangkat|to go out, to come out|10時にバスが出ます。|Bus berangkat jam 10.00.|The bus will depart at 10:00.||
+1|もえる|燃える|terbakar (sampah bisa dibakar)|to burn, to combust|火曜日と金曜日はもえるごみの日です。|Selasa dan Jumat adalah hari sampah yang bisa dibakar.|Combustible trash is collected on Tuesdays and Fridays.|もえないごみ = sampah tidak bisa dibakar.|もえないごみ = non-burnable trash.
+1|せっけん|石鹸|sabun|soap|せっけんで手を洗いましょう。|Mari cuci tangan dengan sabun.|Be sure to wash your hands with soap.||
+1|シャンプーする|シャンプーする|keramas, mencuci rambut|to shampoo|このシャンプーはとても安いです。|Sampo ini sangat murah.|This shampoo is very inexpensive.|リンス / コンディショナー = kondisioner.|リンス / コンディショナー = conditioner.
+1|せんたくき|洗濯機|mesin cuci|washing machine|うちの洗濯機は音がうるさいです。|Mesin cuci di rumah suaranya berisik.|My washing machine makes a lot of noise.|コピー機 = mesin fotokopi.|コピー機 = copy machine.
+1|せんたくもの|洗濯物|cucian, pakaian kotor/jemuran|laundry|洗濯物を片づけてから出かけます。|Saya berangkat setelah membereskan cucian.|I’m going out after I put away the laundry.||
+1|クリーニング|クリーニング|laundry dry clean|dry cleaner’s, dry cleaning|スーツをクリーニングに出します。|Saya membawa setelan jas ke dry cleaning.|I took my suit to the dry cleaner’s.||
+1|タオル|タオル|handuk|towel|トイレでピンクのタオルを使っています。|Di toilet saya memakai handuk pink.|In the bathroom, I use the pink towel.|バスタオル = handuk mandi.|バスタオル = bath towel.
+1|かわかす|乾かす|mengeringkan|to dry, to make dry|げんかんでかさをかわかしています。|Saya sedang mengeringkan payung di genkan.|I’m drying out my umbrella at the entranceway.|Transitif. Pasangan: 乾く.|Transitive; pair: 乾く.
+1|かわく|乾く|menjadi kering|to become dry|天気がいいので、もうタオルがかわきました。|Cuacanya bagus, jadi handuknya sudah kering.|The weather is nice, so my towel dried already.|Intransitif (例: タオルが乾く).|Intransitive: something becomes dry.
+1|えさ|餌|pakan hewan|feed, pet food|毎日、弟が犬にえさをやっています。|Setiap hari adik laki-laki saya memberi makan anjing.|My younger brother gives the dog food every day.||
+1|せわする|世話する|merawat, mengurus|to look after, to take care of|犬を世話するのはとても楽しいです。|Merawat anjing sangat menyenangkan.|Taking care of a dog is really fun.|世話になる = banyak dibantu/berhutang budi.|世話になる = receive a favor from someone.
+1|るす|留守|sedang tidak di rumah|being away from home|平日の昼間は留守が多いです。|Pada siang hari kerja saya sering tidak di rumah.|I’m often out of the house during weekdays.||
+1|たくはいびん|宅配便|jasa pengiriman paket|express home delivery|留守の間に宅配便が来たようです。|Sepertinya paket datang saat saya tidak di rumah.|It seems that a delivery came while I was out.||
+1|とどく|届く|sampai, terkirim (barang/surat)|to arrive, to be delivered|国から手紙がとどきました。|Surat telah sampai dari negara asal.|A letter arrived from my country.|Intransitif. Pasangan: 届ける.|Intransitive; pair: 届ける.
+1|とどける|届ける|mengantarkan, mengirimkan|to send, to deliver|荷物をとどけてもらいました。|Saya meminta barang dikirimkan.|I had my baggage delivered.|Transitif. Pasangan: 届く.|Transitive counterpart of 届く.
+1|にっき|日記|buku harian, diari|diary|小学生のときから日記をつけています。|Saya menulis diari sejak SD.|I’ve been writing a diary since elementary school.|日記をつける lebih umum daripada 日記を書く.|日記をつける is more common than 日記を書く.
+1|ねむる|眠る|tidur (terlelap)|to sleep|たくさん運動すると、よく眠れます。|Kalau banyak berolahraga, bisa tidur nyenyak.|If you exercise a lot, you will be able to sleep well.|運動する (うんどうする) = berolahraga.|運動する = to exercise.
+1|せいかつする|生活する|menjalani hidup, kehidupan|life, lifestyle; to live|日本の生活はたいへんですが、とても楽しいです。|Hidup di Jepang berat tetapi sangat menyenangkan.|Life in Japan is hard but also really fun.||
+1|くらす|暮らす|tinggal, hidup mencari nafkah|to live, to make a living|ずっと日本で暮らしたいと思っています。|Saya ingin tinggal di Jepang selamanya.|I would like to live in Japan my whole life.|暮らし = kehidupan sehari-hari.|暮らし = daily life / livelihood.
+1|しゅうかん|習慣|kebiasaan|habit|毎朝、りんごジュースを飲むのが習慣です。|Minum jus apel setiap pagi adalah kebiasaan saya.|I have a habit of drinking apple juice every morning.|生活習慣 = kebiasaan hidup.|生活習慣 = lifestyle habit.
+2|しょうがっこう|小学校|sekolah dasar (SD)|elementary school|日本の小学校は1年生から6年生までです。|SD di Jepang dari kelas 1 sampai kelas 6.|Japanese elementary schools are from grades one to six.|小学生 = siswa SD.|小学生 = elementary school student.
+2|ちゅうがっこう|中学校|SMP|junior high school|山下さんは中学校でフランス語を勉強しました。|Yamashita-san belajar bahasa Prancis di SMP.|Yamashita-san studied French in middle school.|中学生 = siswa SMP.|中学生 = junior high school student.
+2|こうこう|高校|SMA|high school|今でも高校の友だちと会います。|Sekarang pun saya masih bertemu teman SMA.|Even now, I still meet up with friends from high school.|高校生 = siswa SMA.|高校生 = high school student.
+2|ようちえん|幼稚園|taman kanak-kanak (TK)|kindergarten|幼稚園から子どもたちの声が聞こえます。|Terdengar suara anak-anak dari TK.|I can hear children’s voices from the kindergarten.|保育園 (ほいくえん) = tempat penitipan anak.|保育園 = nursery school / daycare.
+2|せんもんがっこう|専門学校|sekolah kejuruan / vokasi|specialized training college|音楽の専門学校に入学します。|Saya masuk sekolah kejuruan musik.|I’m going to enroll in a specialized training college for music.||
+2|にゅうがくする|入学する|masuk sekolah / mendaftar|to enter a school, enrollment|妹が中学校に入学します。|Adik perempuan saya masuk SMP.|My little sister is entering junior high school.|入学式 = upacara penerimaan siswa baru.|入学式 = entrance ceremony; 新入生 = new student.
+2|そつぎょうする|卒業する|lulus (sekolah)|to graduate, graduation|父は30年前、この高校を卒業しました。|Ayah lulus dari SMA ini 30 tahun lalu.|My father graduated from this high school 30 years ago.|卒業式 = upacara kelulusan; 卒業生 = lulusan.|卒業式 = graduation ceremony; 卒業生 = graduate.
+2|きょういく|教育|pendidikan|education, training|子どもの教育はとても大切です。|Pendidikan anak sangat penting.|Children’s education is very important.||
+2|せいと|生徒|murid, siswa|student|この学校の生徒は何人ですか。|Ada berapa murid di sekolah ini?|How many students are there at this school?||
+2|じゅぎょう|授業|pelajaran, kelas|class, lesson|今日は4時まで授業があります。|Hari ini ada pelajaran sampai jam 4.|Today, there are classes until 4:00.||
+2|はじまる|始まる|dimulai (intransitif)|to begin, to start|4月に学校が始まります。|Sekolah dimulai pada bulan April.|School starts in April.|Intransitif. Pasangan: 始める.|Intransitive; pair: 始める.
+2|はじめる|始める|memulai (transitif)|to begin something|今日の勉強を始めましょう。|Mari kita mulai belajar hari ini.|Let’s begin today’s studies.|Transitif. Pasangan: 始まる.|Transitive; pair: 始まる.
+2|しつもんする|質問する|bertanya, pertanyaan|to ask a question|質問をよく読んでください。|Tolong baca pertanyaannya baik-baik.|Please read the questions carefully.||
+2|こたえる|答える|menjawab|to answer|先生の質問に答えます。|Saya menjawab pertanyaan guru.|I will answer the teacher’s questions.|答え = jawaban; 解答 = kunci/penyelesaian soal.|答え = answer; 解答 = solution to a problem.
+2|すうがく|数学|matematika|mathematics, math|英語は好きですが、数学はきらいです。|Saya suka bahasa Inggris, tapi tidak suka matematika.|I like English, but I hate math.||
+2|れきし|歴史|sejarah|history|世界の歴史をもっと勉強したいです。|Saya ingin belajar sejarah dunia lebih banyak.|I want to study world history more.|日本史 = sejarah Jepang; 世界史 = sejarah dunia.|日本史 = Japanese history; 世界史 = world history.
+2|ちり|地理|geografi|geography|子どものころから地理が大好きでした。|Sejak kecil saya sangat suka geografi.|I’ve loved geography ever since I was a child.||
+2|きょうかしょ|教科書|buku pelajaran / buku teks|textbook|この教科書は明日使います。|Buku teks ini akan dipakai besok.|I’m going to use this textbook tomorrow.|テキスト juga berarti buku teks.|テキスト = textbook.
+2|ひらく|開く|terbuka, membuka|to open; to become open|次の駅で右のドアが開きます。|Di stasiun berikutnya pintu sebelah kanan terbuka.|The doors on the right side will open at the next stop.|開ける = membuka sesuatu; 開く = terbuka (intransitif).|開ける = open something; 開く = become open.
+2|プリント|プリント|lembar soal / handout|handout, printout|これは今日の授業のプリントです。|Ini lembar handout untuk pelajaran hari ini.|This is the handout for today’s class.||
+2|おもて|表|bagian depan|front, front-side|プリントの表を見てください。|Tolong lihat bagian depan lembar ini.|Please look at the front of this handout.|Lawan kata: 裏 (うら) = bagian belakang.|Opposite: 裏 (うら) = back side.
+2|しけん|試験|ujian|test, examination|今日のテストはとてもむずかしかったです。|Ujian hari ini sangat sulit.|Today’s test was really hard.|入学試験 = ujian masuk; 大学入試 = ujian masuk univ.|入学試験 = entrance exam; 大学入試 = college entrance exam.
+2|かよう|通う|pulang-pergi / rutin menghadiri|to commute to, to attend|毎日、バスで学校に通っています。|Setiap hari saya pergi ke sekolah naik bus.|I commute to school by bus every day.||
+2|せいせき|成績|nilai rapor / prestasi belajar|grades|成績が悪くて、母にしかられました。|Karena nilai jelek, saya dimarahi ibu.|My grades were bad, so I was scolded by my mother.||
+2|てん|点|poin, nilai|point, mark, score|きのうのテストの点はよくなかったです。|Nilai ujian kemarin tidak bagus.|My score on yesterday’s test wasn’t good.|満点 (まんてん) = nilai sempurna; 点数 = skor.|満点 = full marks; 点数 = score.
+2|まる|丸|lingkaran, tanda benar|circle, correct mark|テストで丸をたくさんもらいました。|Saya mendapat banyak tanda benar di ujian.|I got a lot of correct marks on my test.||
+2|さくぶん|作文|karangan, esai|essay|自分の国について作文を書きましょう。|Mari menulis esai tentang negara sendiri.|Let’s write an essay about your own country.||
+2|べんきょうができる|勉強ができる|pintar, pandai belajar|to be good at studying|弟は勉強がよくできます。|Adik laki-laki saya pintar belajar.|My younger brother is good at studying.||
+2|やさしい|易しい|mudah, gampang|easy|きのうのテストはとても易しかったです。|Ujian kemarin sangat mudah.|Yesterday’s test was really easy.|易しい = mudah; 優しい = baik hati/ramah.|易しい = easy; 優しい = kind/gentle.
+2|かんたんな|簡単な|sederhana, mudah|simple, easy|このテストはとても簡単です。|Ujian ini sangat sederhana.|This test is really simple.||
+2|まちがえる|間違える|membuat kesalahan|to make a mistake|やさしい問題を間違えてしまいました。|Saya salah menjawab soal yang mudah.|I made a mistake on an easy question.|～を間違える; 間違い = kesalahan.|間違い = mistake/error.
+2|チェックする|チェックする|memeriksa, mengecek|to check|作文を日本人の友だちにチェックしてもらいました。|Esai saya diperiksa oleh teman Jepang.|I had my Japanese friend check my essay.||
+2|ねっしんな|熱心な|tekun, antusias|passionate, enthusiastic|田中先生はとても熱心です。|Guru Tanaka sangat antusias/tekun.|Tanaka-sensei is really passionate.||
+2|やさしい|優しい|baik hati, lemah lembut|gentle, kind|山田先生はとても優しいです。|Guru Yamada sangat ramah/baik hati.|Yamada-sensei is very gentle.|優しい = baik hati; 易しい = mudah.|優しい = kind/gentle; 易しい = easy.
+2|きびしい|厳しい|tegas, ketat|strict|木村先生はときどき厳しいです。|Guru Kimura kadang-kadang tegas.|Kimura-sensei is sometimes strict.||
+2|まじめな|真面目な|serius, rajin, sungguh-sungguh|serious, diligent|彼はとてもまじめな学生です。|Dia mahasiswa yang sangat rajin/serius.|He is a very serious student.||
+2|えらい|偉い|hebat, terkemuka, terhormat|admirable, distinguished|A国のえらい人が日本へ来ます。|Tokoh penting dari negara A datang ke Jepang.|A distinguished person from A Country is coming to Japan.||
+2|せつび|設備|peralatan, fasilitas|equipment|この学校の設備は新しいです。|Fasilitas sekolah ini baru.|The equipment at this school is new.||
+2|ベル|ベル|bel, lonceng|bell|12時半にベルが鳴ります。|Bel berbunyi pukul 12.30.|The bell rings at 12:30.||
+2|だいがくせい|大学生|mahasiswa|university student|早く大学生になりたいです。|Saya ingin segera menjadi mahasiswa.|I want to become a college student soon.|大学院生 = mahasiswa pascasarjana.|大学院生 = graduate student.
+2|うける|受ける|mengikuti (ujian), mendaftar|to take (an exam), to apply|日本の大学を受けたいです。|Saya ingin mendaftar/ikut ujian universitas Jepang.|I want to apply to a Japanese university.|Digunakan untuk mengikuti ujian atau tes.|Used for taking/applying for an exam.
+2|ごうかくする|合格する|lulus (ujian), diterima|to pass an exam, to be accepted|行きたかった大学に受かりました。|Saya diterima di universitas yang saya inginkan.|I was accepted to the university I wanted.|受かる (うかる) juga berarti lulus/diterima.|受かる (うかる) = to pass/be accepted.
+2|りゅうがくする|留学する|belajar di luar negeri|to study abroad|デザインの勉強のために留学しました。|Saya studi ke luar negeri untuk belajar desain.|I went abroad to study design.||
+2|もくてき|目的|tujuan, sasaran|goal, objective, purpose|留学する目的は何ですか。|Apa tujuan kamu studi ke luar negeri?|What is the goal of studying abroad?||
+2|ゆめ|夢|mimpi, cita-cita|dream|私の夢は世界旅行です。|Impian saya adalah keliling dunia.|My dream is to travel around the world.||
+2|がくぶ|学部|fakultas|department, faculty|どの学部に行くかまだわかりません。|Saya belum tahu mau masuk fakultas apa.|I don’t know which department I want to join.|医学部 = kedokteran; 工学部 = teknik.|医学部 = medical dept; 工学部 = engineering dept.
+2|せんもん|専門|bidang keahlian, jurusan|specialty, major|私の専門は教育学です。|Jurusan saya adalah ilmu pendidikan.|My field of study is education.||
+2|かがく|科学|sains, ilmu pengetahuan|science|子どものときから科学が好きでした。|Sejak kecil saya suka sains.|I’ve liked science since I was a child.|化学 (ばけがく/かがく) = kimia.|化学 = chemistry.
+2|いがく|医学|ilmu kedokteran|medicine (field)|医者になるために医学部に入りました。|Saya masuk fakultas kedokteran agar jadi dokter.|I joined the medical department to be a doctor.||
+2|ぶんがく|文学|sastra|literature|フランスの文学を勉強しています。|Saya sedang belajar sastra Prancis.|I’m studying French literature.|日本文学 = sastra Jepang.|日本文学 = Japanese literature.
+2|ほうりつ|法律|hukum|law|大学で法律を勉強しています。|Saya belajar hukum di universitas.|I’m studying law at university.||
+2|こうぎする|講義する|memberi kuliah|to lecture, lecture|山下先生の講義はわかりやすいです。|Kuliah Prof. Yamashita mudah dipahami.|Yamashita-sensei’s lectures are easy to understand.|Jangan dipakai untuk mahasiswa; mahasiswa memakai 講義を受ける.|Students use 講義を受ける (to attend a lecture).
+2|しゅっせきする|出席する|hadir, menghadiri|to attend, presence|毎日、大学の授業に出席しています。|Setiap hari saya menghadiri kelas kuliah.|I attend university classes every day.||
+2|けっせきする|欠席する|absen, tidak hadir|to be absent, absence|かぜで授業を欠席しました。|Saya tidak masuk kelas karena flu.|I was absent from class because I had a cold.||
+2|レポート|レポート|laporan, tugas makalah|report|英語でレポートを書かなければなりません。|Saya harus menulis laporan dalam bahasa Inggris.|I have to write a report in English.||
+2|ろんぶん|論文|skripsi, tesis, karya ilmiah|thesis, academic paper|来週までに論文を出してください。|Tolong kumpulkan tesis paling lambat minggu depan.|Please submit your thesis by next week.|卒業論文 = skripsi kelulusan.|卒業論文 = graduation thesis.
+2|しめきり|締め切り|tenggat waktu (deadline)|deadline|レポートの締め切りは明日です。|Deadline laporan adalah besok.|The deadline for the report is tomorrow.|締め切る = menutup / menetapkan deadline.|締め切る = to set a deadline.
+2|けんきゅうする|研究する|meneliti, penelitian|to research, research|大学院で数学を研究したいです。|Saya ingin meneliti matematika di pascasarjana.|I want to research mathematics in graduate school.|研究室 = laboratorium penelitian.|研究室 = research lab; 研究者 = researcher.
+2|じっけんする|実験する|bereksperimen, praktikum|to conduct an experiment|実験は大変ですが、面白いです。|Eksperimen itu berat tapi menarik.|Experiments are difficult but interesting.||
+2|まとめる|まとめる|merangkum, menyusun|to summarize, to finalize|週末までに研究をまとめます。|Saya akan merampungkan penelitian sebelum akhir pekan.|I will finalize the research by the weekend.|週末 (しゅうまつ) = akhir pekan.|週末 = weekend.
+2|ボランティア|ボランティア|relawan, sukarelawan|volunteer|休みの日にボランティアをしています。|Di hari libur saya menjadi relawan.|I work as a volunteer on my days off.||
+2|ふくざつな|複雑な|rumit, kompleks|complicated|この文は複雑でよくわかりません。|Kalimat ini rumit sehingga saya kurang mengerti.|This sentence is complicated, so I can’t really understand.||
+2|ひつような|必要な|perlu, dibutuhkan|necessary|これは授業に必要な本です。|Ini buku yang diperlukan untuk kelas.|This is a book necessary for class.||
+2|かんがえる|考える|berpikir, mempertimbangkan|to think, to consider|むずかしくても、よく考えればわかります。|Meskipun sulit, kalau dipikir baik-baik pasti paham.|Even if it’s difficult, if you think hard, you’ll understand.||
+2|じてん|辞典|kamus (ensiklopedia/khusus)|dictionary, encyclopedia|カタカナことばの辞典を買いたいです。|Saya ingin membeli kamus kata katakana.|I want to buy a dictionary of katakana words.||
+2|しらべる|調べる|mencari tahu, menyelidiki|to look up, to investigate|わからないことは自分で調べてください。|Hal yang tidak tahu silakan cari tahu sendiri.|Please look up anything you don’t know on your own.||
+2|たしかめる|確かめる|memastikan, mengecek ulang|to check, to make sure|レポートを書いたら、確かめてください。|Setelah menulis laporan, tolong pastikan lagi.|Once you’ve written your report, please check it.||
+2|よしゅうする|予習する|belajar/menyiapkan sebelumnya|to prepare/study in advance|毎日、漢字を予習してきてください。|Setiap hari silakan pelajari kanji lebih dulu sebelum kelas.|Please study the kanji in advance every day.||
+2|ふくしゅうする|復習する|mengulang pelajaran (review)|to review|復習しないと、ことばがおぼえられません。|Kalau tidak diulang, kosakata tidak akan hafal.|If you don’t review, you won’t memorize the words.||
+2|おもいだす|思い出す|mengingat kembali, teringat|to recall, to remember|きのう復習したのに、漢字が思い出せません。|Padahal kemarin sudah diulang, tapi kanjinya tidak teringat.|I couldn’t remember the kanji even though I reviewed yesterday.||
+2|じゅく|塾|bimbel, tempat les|cram school|学校が終わったら、塾に行きます。|Setelah sekolah selesai, saya pergi ke tempat les.|Once school is over, I’m going to cram school.||
+2|やる|やる|mengerjakan, melakukan|to do|家に帰ったら、すぐ宿題をやります。|Begitu pulang ke rumah, langsung mengerjakan PR.|Once I get home, I do my homework right away.|宿題 (しゅくだい) = PR.|宿題 (しゅくだい) = homework.
+2|がんばる|頑張る|berusaha keras, semangat|to do one’s best|勉強もスポーツも頑張っています。|Saya berusaha keras dalam belajar maupun olahraga.|I do my best in both studies and sports.||
+2|じ|字|huruf, karakter, tulisan tangan|character, handwriting|リーさんは字がとてもきれいです。|Tulisan tangan Lee-san sangat rapi.|Lee-san’s handwriting is really pretty.||
+2|ふりがな|ふりがな|furigana (cara baca kanji)|furigana|ふりがながないと、漢字が読めません。|Kalau tidak ada furigana, saya tidak bisa baca kanji.|I can’t read kanji without furigana.|読み方 (よみかた) = cara baca.|読み方 = way of reading.
+2|メモする|メモする|mencatat (memo)|to make a memo, write down|大切なことをメモしておきます。|Saya mencatat hal-hal penting.|I write down important things.||
+2|ぶんぽう|文法|tata bahasa (grammar)|grammar|N4の文法をおぼえましょう。|Mari menghafal tata bahasa N4.|Let’s memorize the N4 grammar.||
+2|せつめいする|説明する|menjelaskan, penjelasan|to explain, explanation|この文法の説明はよくわかりません。|Saya kurang mengerti penjelasan tata bahasa ini.|I don’t really understand the explanation for this grammar.||
+2|はつおんする|発音する|mengucapkan, pelafalan|to pronounce, pronunciation|マリアさんの発音はとてもきれいです。|Pelafalan Maria-san sangat bagus/jelas.|Maria-san’s pronunciation is very clear.||
+2|かいわする|会話する|bercakap-cakap, percakapan|to converse, conversation|日本語だけで会話しましょう。|Mari bercakap-cakap hanya dalam bahasa Jepang.|Let’s talk only in Japanese.||
+2|たす|足す|menambahkan, menjumlahkan|to add|25に47を足すと、72になります。|25 ditambah 47 sama dengan 72.|If you add 25 to 47, it equals 72.|引く=kurang; かける=kali; わる=bagi.|引く=subtract; かける=multiply; わる=divide.
+2|やくにたつ|役に立つ|berguna, bermanfaat|to be useful|この本はとても役に立ちます。|Buku ini sangat berguna.|This book is very useful.||
+2|べんきょうちゅう|勉強中|sedang belajar|in the middle of studying|今、テストのための勉強中です。|Sekarang sedang belajar untuk ujian.|I’m in the middle of studying for a test now.|～中 = sedang berlangsung.|～中 = in the middle of ~.
+2|つとめる|勤める|bekerja di (perusahaan)|to be employed, to work for|私はITの会社に勤めています。|Saya bekerja di perusahaan IT.|I’m employed at an IT company.|Umumnya menggunakan partikel に; bandingkan ～で働く.|Usually takes に; compare ～で働く.
+2|きゅうりょう|給料|gaji, upah|salary, wages|今日、はじめて給料をもらいました。|Hari ini saya pertama kali menerima gaji.|Today, I received my first salary payment.||
+2|ボーナス|ボーナス|bonus|bonus|夏と冬にボーナスがあります。|Ada bonus di musim panas dan musim dingin.|There are bonuses in the summer and winter.||
+2|ちょきんする|貯金する|menabung|to save money, savings|旅行のために貯金します。|Saya menabung untuk perjalanan.|I’m saving money for a trip.||
+2|うけつけ|受付|resepsionis, meja penerima|reception desk|受付は3階にあります。|Resepsionis berada di lantai 3.|The reception desk is on the third floor.|受け付ける = menerima.|受け付ける = to accept/receive.
+2|めいし|名刺|kartu nama|business card|名刺の名前がまちがっていました。|Nama di kartu nama salah.|The name on the business card was wrong.||
+2|えいぎょうする|営業する|penjualan (sales), berbisnis|sales, to conduct business|営業の仕事は楽しいです。|Pekerjaan sales menyenangkan.|Working in sales is fun.||
+2|あいさつする|挨拶する|menyapa, memberi salam|to greet, greeting|いつも元気に挨拶しています。|Saya selalu menyapa dengan semangat.|I always greet people enthusiastically.||
+2|かいぎする|会議する|mengadakan rapat, rapat|to hold a meeting, meeting|今日の会議は午後3時からです。|Rapat hari ini mulai pukul 3 sore.|Today’s meeting is from 3:00.|会議室 = ruang rapat; 会議中 = sedang rapat.|会議室 = meeting room.
+2|ミーティング|ミーティング|rapat / meeting|meeting|昼ごはんを食べながらミーティングをしましょう。|Mari rapat sambil makan siang.|Let’s have a meeting while eating lunch.||
+2|いけん|意見|pendapat, opini|opinion|人の意見をよく聞きましょう。|Mari dengarkan pendapat orang dengan baik.|Let’s listen carefully to people’s opinions.||
+2|アイディア|アイディア|ide, gagasan|idea|部長のアイディアはおもしろいです。|Ide kepala departemen menarik.|The department chief’s idea is interesting.||
+2|スケジュール|スケジュール|jadwal|schedule|社長のスケジュールを知っていますか。|Apakah kamu tahu jadwal direktur?|Do you know the president’s schedule?||
+2|しゅっちょうする|出張する|perjalanan dinas|business trip|父はよくアメリカへ出張しています。|Ayah sering dinas ke Amerika.|My father often goes to America on business trips.||
+2|もどる|戻る|kembali (intransitif)|to return, to come back|田中さんが戻るのは何時ですか。|Jam berapa Tanaka-san kembali?|What time is Tanaka-san coming back?|Intransitif. Pasangan: 戻す.|Intransitive; pair: 戻す.
+2|もどす|戻す|mengembalikan benda|to return something|新聞を読んだら、ここに戻してください。|Setelah membaca koran, tolong kembalikan ke sini.|Please return the newspapers here after reading.|Transitif. Pasangan: 戻る.|Transitive; pair: 戻る.
+2|ほんしゃ|本社|kantor pusat|headquarters, main office|春から東京の本社に行きます。|Mulai musim semi saya pindah ke kantor pusat Tokyo.|I’m going to the main office in Tokyo starting spring.|支社 = kantor cabang; 本店 = toko pusat.|支社 = branch office; 支店 = branch store.
+2|しゃちょう|社長|presiden direktur|company president|私の会社の社長は若いです。|Direktur perusahaan saya masih muda.|The president of my company is young.|部長 = kepala dept; 課長 = kepala seksi.|部長 = dept chief; 課長 = section chief.
+2|ルール|ルール|aturan|rule|会社のルールをよく読んでください。|Tolong baca aturan perusahaan baik-baik.|Please read the company rules carefully.||
+2|きそく|規則|peraturan, regulasi|rule, regulation|この会社の規則を知っていますか。|Apakah kamu tahu peraturan perusahaan ini?|Do you know this company’s regulations?||
+2|きまる|決まる|diputuskan (intransitif)|to be decided|新しいアルバイトが決まりました。|Kerja paruh waktu baru sudah diputuskan.|My new part-time job has been decided.|Intransitif. Pasangan: 決める.|Intransitive counterpart of 決める.
+2|きめる|決める|memutuskan (transitif)|to decide|会議の時間を決めましょう。|Mari kita tentukan waktu rapatnya.|Let’s decide the time of the meeting.|Transitif. Pasangan: 決まる.|Transitive counterpart of 決まる.
+2|きょかする|許可する|mengizinkan, izin|to permit, permission|休むときは許可をもらってください。|Saat libur tolong minta izin.|Please get permission when taking time off.||
+2|はんこをおす|判子を押す|membubuhkan cap/stempel|to stamp (a seal)|ここに判子を押してください。|Tolong bubuhkan cap di sini.|Please stamp your seal here.||
+2|ちこくする|遅刻する|terlambat|to be late|1分でも遅刻してはいけません。|Dilarang terlambat meski hanya 1 menit.|You mustn’t be late even by one minute.||
+2|ぎじゅつ|技術|teknologi, teknik, keahlian|technology, skill|この会社にはどんな技術がありますか。|Teknologi apa yang dimiliki perusahaan ini?|What kind of technology does this company have?||
+2|パソコン|パソコン|komputer, PC|computer, PC|パソコンを見ていると、目がつかれます。|Kalau terus melihat PC, mata jadi lelah.|Staring at my computer makes my eyes tired.||
+2|ソフト / ソフトウェア|ソフト / ソフトウェア|perangkat lunak (software)|software|パソコンのソフトを作る仕事がしたいです。|Saya ingin bekerja membuat software komputer.|I want a job making computer software.||
+2|しょるい|書類|dokumen, berkas|document, paperwork|明日までにこの書類を出してください。|Tolong kumpulkan dokumen ini paling lambat besok.|Please submit these documents by tomorrow.||
+2|ファイル|ファイル|map, berkas (file)|file|資料をファイルに入れます。|Saya memasukkan materi ke dalam file/map.|I put these materials in the file.||
+2|にゅうりょくする|入力する|menginput, mengetik data|to input, to type|ここに英語で入力してください。|Tolong input di sini dalam bahasa Inggris.|Please input it here in English.||
+2|ほんやくする|翻訳する|menerjemahkan (tulisan)|to translate|中国語を日本語にほんやくします。|Saya menerjemahkan bahasa Mandarin ke Jepang.|I translate Chinese into Japanese.||
+2|つうやくする|通訳する|menerjemahkan (lisan/juru bahasa)|to interpret|小学生のころから通訳になりたかったです。|Sejak SD saya ingin menjadi juru bahasa.|I’ve wanted to be an interpreter since elementary school.||
+2|ほうほう|方法|cara, metode|method, way|日本語が上手になる方法を教えてください。|Tolong ajari cara agar mahir bahasa Jepang.|Please teach me how to get better at Japanese.||
+2|しかた|仕方|cara melakukan sesuatu|way of doing something|仕事の仕方をすぐにおぼえました。|Saya langsung hafal cara kerja itu.|I immediately learned how to do the job.||
+2|なれる|慣れる|terbiasa|to get used to|最近、やっと仕事に慣れました。|Akhir-akhir ini saya akhirnya terbiasa dengan pekerjaan.|I’ve recently gotten used to my job.||
+2|うまくいく|上手くいく|berjalan lancar/sukses|to go well/smoothly|明日のスピーチはうまくいくでしょう。|Pidato besok mungkin akan berjalan lancar.|Tomorrow’s speech will probably go well.||
+2|せいこうする|成功する|berhasil, sukses|to succeed, success|田中さんは仕事で成功しました。|Tanaka-san sukses dalam pekerjaannya.|Tanaka-san succeeded at his job.||
+2|たのむ|頼む|meminta tolong, memesan|to ask, to request|店長に仕事を頼まれました。|Saya diminta mengerjakan sesuatu oleh manajer toko.|I was asked to do a job by the store manager.||
+2|てつだう|手伝う|membantu pekerjaan|to help, to assist|フランス語の通訳を手伝ってください。|Tolong bantu penerjemahan lisan bahasa Prancis.|Please help us interpret French.|助ける = menyelamatkan/menolong dalam kesulitan.|助ける = to save/rescue someone.
+2|ざんぎょうする|残業する|lembur|to work overtime|いそがしいときは残業します。|Saat sibuk saya bekerja lembur.|When I am busy, I work overtime.||
+2|むりな|無理な|mustahil, memaksakan diri|impossible|そんな無理を言わないでください。|Tolong jangan bicara hal yang mustahil begitu.|Please don’t say such impossible things.|無理する = memaksakan diri.|無理する = push oneself too hard.
+2|いそぐ|急ぐ|buru-buru, bergegas|to hurry, to rush|時間がないので、急いでください。|Karena tidak ada waktu, tolong cepat.|We don’t have much time, so please hurry.||
+2|ひるやすみ|昼休み|istirahat makan siang|lunch break|昼休みは12時から1時間です。|Istirahat siang 1 jam mulai jam 12.|My lunch break is one hour starting at 12:00.||
+2|きゅうけいする|休憩する|beristirahat sejenak|to take a break|3時ですから、ちょっと休憩しましょう。|Sudah jam 3, mari istirahat sebentar.|It’s 3:00, so let’s take a short break.||
+2|ぼうねんかい|忘年会|pesta akhir tahun|year-end party|来週、忘年会をしませんか。|Minggu depan mau pesta akhir tahun?|Why don’t we have our year-end party next week?|新年会 = pesta awal tahun; 二次会 = pesta lanjutan.|新年会 = New Year party; 二次会 = after-party.
+2|こうむいん|公務員|pegawai negeri (PNS)|civil servant|父も母も公務員です。|Baik ayah maupun ibu saya adalah PNS.|Both my father and mother are civil servants.||
+2|べんごし|弁護士|pengacara|lawyer|弁護士になるのはむずかしいです。|Menjadi pengacara itu sulit.|It’s difficult to become a lawyer.||
+2|こうじょう|工場|pabrik|factory|パンの工場でアルバイトをしていました。|Saya dulu kerja paruh waktu di pabrik roti.|I worked part-time at a bread factory.||
+2|じむしょ|事務所|kantor|office|事務所で昼ごはんを食べています。|Saya sedang makan siang di kantor.|I’m eating lunch at the office.||
+3|ガイドブック|ガイドブック|buku panduan wisata|guidebook|本屋さんでガイドブックを買いました。|Saya membeli buku panduan di toko buku.|I bought a guidebook at a book store.||
+3|じこくひょう|時刻表|jadwal waktu (kereta/bus)|timetable|電車の時こく表はどこにありますか。|Di mana jadwal keberangkatan kereta?|Where is the train timetable?||
+3|けいかくする|計画する|merencanakan, rencana|to plan, plan|今年、家族と旅行を計画しています。|Tahun ini saya merencanakan liburan bersama keluarga.|This year, I plan to go on a trip with my family.||
+3|とおく|遠く|tempat yang jauh|far (away)|たまには遠くへ行きたいです。|Kadang-kadang saya ingin pergi ke tempat jauh.|Sometimes, I like to travel someplace far away.||
+3|かいがい|海外|luar negeri|overseas, abroad|夏休みに海外へ行きたいと思っています。|Liburan musim panas nanti saya ingin ke luar negeri.|I want to travel overseas during summer vacation.|海外旅行 = perjalanan ke luar negeri.|海外旅行 = overseas trip.
+3|こくない|国内|dalam negeri, domestik|domestic|夏に母と国内を旅行します。|Musim panas saya berlibur di dalam negeri bersama ibu.|In summer, I travel domestically with my mother.|国内旅行 = wisata domestik.|国内旅行 = domestic trip.
+3|けしき|景色|pemandangan|scenery|ここから見る景色はほんとうにきれいですね。|Pemandangan dari sini benar-benar indah ya.|The scenery from here is really beautiful.||
+3|おまつり|お祭り|festival|festival|日本にはおもしろい祭りが多いです。|Di Jepang ada banyak festival menarik.|There are many interesting festivals in Japan.|夏祭り = festival musim panas.|夏祭り = summer festival.
+3|はなび|花火|kembang api|fireworks|日本の花火の技術は世界一です。|Teknologi kembang api Jepang terbaik di dunia.|Japanese fireworks technology is the best in the world.|花火大会 = festival kembang api.|花火大会 = fireworks festival.
+3|れんきゅう|連休|libur panjang berurutan|extended weekend|もうすぐうれしい4連休です。|Sebentar lagi libur 4 hari berturut-turut.|We’re about to have a four-day weekend.||
+3|おしょうがつ|お正月|libur Tahun Baru|New Year holiday|お正月の休みに国へ帰るつもりです。|Saat libur Tahun Baru saya berniat pulang ke negara asal.|I intend to go home during the New Year’s holiday.|お年玉 = angpao Tahun Baru; 新年 = Tahun Baru.|お年玉 = New Year’s money gift.
+3|りょこうしゃ|旅行社|biro / agen perjalanan|travel agency|駅の近くの旅行社はとても親切です。|Agen perjalanan dekat stasiun sangat ramah.|The travel agency near the station is really kind.|旅行会社 juga berarti agen perjalanan.|旅行会社 = travel agency.
+3|もうしこむ|申し込む|mendaftar (sebelum acara)|to apply, to sign up|友だちとハワイ旅行を申し込みました。|Saya mendaftar paket wisata Hawaii bersama teman.|I applied for a trip to Hawaii with my friend.|申し込み = pendaftaran/aplikasi.|申し込み = application.
+3|シングルベッド|シングル（ベッド）|kamar ranjang tunggal|single bed room|シングルの部屋を予約しました。|Saya memesan kamar dengan satu ranjang.|I reserved a room with a single bed.|ツイン = twin bed; ダブル = double bed.|ツイン = twin; ダブル = double bed.
+3|よやくする|予約する|memesan (reservasi)|to reserve, reservation|早くホテルを予約したほうがいいです。|Sebaiknya cepat memesan hotel.|You should reserve a hotel soon.||
+3|したくする|支度する|bersiap-siap|to get ready, prepare|旅行の支度をしています。|Saya sedang bersiap-siap untuk perjalanan.|I’m making preparations for my trip.|準備する = persiapan secara umum.|準備する = general preparation.
+3|くうこう|空港|bandara|airport|ここから空港までバスで行きます。|Dari sini ke bandara naik bus.|I’m going to the airport by bus.|飛行場 (ひこうじょう) = lapangan udara.|飛行場 = airfield.
+3|りょうがえする|両替する|menukar uang/valas|to exchange money|どこで日本円に両替したらいいですか。|Di mana sebaiknya menukar uang ke yen Jepang?|Where should I exchange money into yen?|両替所 = tempat penukaran uang.|両替所 = money exchange counter.
+3|しゅっぱつする|出発する|berangkat, keberangkatan|to depart, departure|飛行機がもうすぐ出発します。|Pesawat akan segera berangkat.|The plane will depart soon.|出発ロビー = lobi keberangkatan.|出発ロビー = departure lobby.
+3|とうちゃくする|到着する|tiba, kedatangan|to arrive, arrival|何時に日本に到着しますか。|Jam berapa tiba di Jepang?|What time will you arrive in Japan?|着く (つく) versi kasualnya.|着く = casual "to arrive".
+3|きこくする|帰国する|pulang ke negara asal|to return to one’s country|来月、帰国することになりました。|Bulan depan diputuskan saya pulang ke negara asal.|I have to go back to my country next month.|一時帰国する = pulang sementara.|一時帰国する = return temporarily.
+3|りょかん|旅館|penginapan tradisional Jepang|Japanese-style inn|この旅館はとても有名です。|Ryokan ini sangat terkenal.|This Japanese-style inn is very famous.|温泉 = pemandian air panas; 人気 = populer.|温泉 = hot springs; 人気 = popular.
+3|フロント|フロント|resepsionis hotel|front desk|ホテルのフロントでパスポートを見せます。|Saya menunjukkan paspor di resepsionis hotel.|I show my passport at the hotel front desk.||
+3|とまる|泊まる|menginap|to stay overnight|あの有名な旅館に泊まってみたいです。|Saya ingin mencoba menginap di ryokan terkenal itu.|I want to stay at that famous ryokan.|1泊2日 = 2 hari 1 malam; 止まる = berhenti.|1泊2日 = 2 days, 1 night; 止まる = stop.
+3|すごす|過ごす|menghabiskan waktu|to spend time|暖かい国でゆっくり過ごしたいです。|Saya ingin menghabiskan waktu santai di negara hangat.|I want to spend time leisurely in a warm country.||
+3|けいけんする|経験する|mengalami, pengalaman|to experience|若いときにいろいろ経験しておきます。|Selagi muda saya akan mencoba banyak pengalaman.|I will experience a lot while young.||
+3|けんがくする|見学する|berkunjung untuk belajar/mengamati|to observe, visit to study|大学を見学します。|Saya berkunjung mengamati universitas.|I’ll visit a university to see/learn about it.|見物する = melihat-lihat wisata.|見物する = go sightseeing.
+3|はがき|葉書|kartu pos|postcard|友だちがきれいなはがきを送ってくれました。|Teman mengirim kartu pos yang bagus kepada saya.|My friend sent me a beautiful postcard.|絵葉書 = kartu pos bergambar; 送る = mengirim.|絵葉書 = picture postcard; 送る = send.
+3|わしょく|和食|makanan Jepang|Japanese food|日本料理は和食とも言います。|Masakan Jepang juga disebut washoku.|Japanese cuisine is also called washoku.||
+3|ようしょく|洋食|makanan Barat|Western food|今日は洋食が食べたいです。|Hari ini saya ingin makan makanan Barat.|Today, I want to eat Western food.||
+3|ステーキ|ステーキ|steik|steak|一人で400グラムのステーキを食べました。|Saya makan steik 400 gram sendirian.|I ate a 400g steak by myself.||
+3|ハンバーグ|ハンバーグ|steak daging cincang|hamburger steak|とうふのハンバーグは体にいいです。|Hamburg tahu bagus untuk tubuh.|Tofu hamburger steak is good for you.|ハンバーガー = burger roti.|ハンバーガー = hamburger.
+3|サラダ|サラダ|salad|salad|毎日、たくさんサラダを食べています。|Setiap hari saya makan banyak salad.|I eat a lot of salad every day.||
+3|ケーキ|ケーキ|kue (cake)|cake|毎日、3時にケーキを食べます。|Setiap hari jam 3 saya makan kue.|I eat cake at 3:00 every day.||
+3|メニュー|メニュー|menu|menu|今日の晩ごはんのメニューは何ですか。|Apa menu makan malam hari ini?|What’s on the menu for dinner tonight?||
+3|たべほうだい|食べ放題|makan sepuasnya|all-you-can-eat|あの店は2000円で食べ放題です。|Restoran itu makan sepuasnya seharga 2000 yen.|That restaurant is all-you-can-eat for 2,000 yen.|飲み放題 = minum sepuasnya.|飲み放題 = all-you-can-drink.
+3|ちゅうもんする|注文する|memesan (makanan/barang)|to order|肉料理をたくさん注文しました。|Saya memesan banyak masakan daging.|I ordered a lot of meat dishes.|命令 (めいれい) = perintah/komando.|命令 = command/order.
+3|ごちそうする|ご馳走する|mentraktir makan|to treat to a meal|たんじょう日に友だちがごちそうしてくれました。|Saat ulang tahun, teman mentraktir saya.|On my birthday, my friend treated me to a meal.|ごちそうさま = ucapan selesai makan.|ごちそうさま = said after a meal.
+3|アルコール|アルコール|alkohol|alcohol|アルコールは飲めないので、ウーロン茶にします。|Karena tidak bisa minum alkohol, saya pesan teh oolong.|I can’t drink alcohol, so I’ll have oolong tea.||
+3|かんぱいする|乾杯する|bersulang|to make a toast|ビールで乾杯しましょう。|Mari bersulang dengan bir.|Let’s have a toast with beer.||
+3|よう|酔う|mabuk (minuman/perjalanan)|to get drunk / motion sick|ワインを飲みすぎて、酔ってしまいました。|Kebanyakan minum anggur jadi mabuk.|I drank too much wine and got drunk.|Bisa juga untuk mabuk perjalanan.|Can also mean motion sickness.
+3|しょうゆ|醤油|kecap asin|soy sauce|この料理にはしょうゆを使います。|Masakan ini memakai kecap asin.|Soy sauce is used in this dish.|こしょう = merica; みそ = miso.|こしょう = pepper; みそ = miso.
+3|ソース|ソース|saus|sauce|この料理にはソースが合います。|Masakan ini cocok dengan saus.|This dish goes well with sauce.||
+3|しょうゆをつける|醤油をつける|mencelupkan ke kecap asin|to dip in soy sauce|これはしょうゆをつけると、おいしいです。|Ini enak kalau dicelupkan kecap asin.|This is good dipped in soy sauce.||
+3|あじ|味|rasa|taste, flavor|私はこの店の味が大好きです。|Saya sangat suka rasa restoran ini.|I love the taste of this restaurant.|味がする = terasa seperti.|味がする = to taste like.
+3|あじがうすい|味が薄い|hambar, rasa ringan/tipis|thin/light flavor|今日のみそしるはちょっとうすいです。|Sup miso hari ini agak hambar.|The miso soup is a little thin today.|Bisa juga untuk warna yang pudar.|Can also describe light colors.
+3|あじがこい|味が濃い|rasa pekat/kuat|rich/strong flavor|私はこいお茶が好きです。|Saya suka teh yang pekat.|I like strong tea.||
+3|にがい|苦い|pahit|bitter|ビールはにがいので、あまり飲みません。|Bir pahit jadi saya jarang meminumnya.|Beer is bitter, so I don’t drink it much.||
+3|におい|匂い|bau, aroma|smell|台所からいい匂いがしてきました。|Ada aroma enak dari dapur.|A nice smell is coming from the kitchen.|香り (かおり) = keharuman/aroma wangi.|香り = fragrance/aroma.
+3|かむ|噛む|mengunyah, menggigit|to chew, to bite|食事はよくかんで、食べましょう。|Ayo kunyah makanan baik-baik saat makan.|Let’s chew our food well when eating.|ガムをかむ = mengunyah permen karet.|ガムをかむ = chew gum.
+3|りょう|量|jumlah, porsi|amount, portion|この店のスパゲッティは量が多いです。|Porsi spageti di restoran ini banyak.|This restaurant’s spaghetti portions are big.||
+3|のこす|残す|menyisakan (makanan)|to leave behind|ごはんを少し残しました。|Saya menyisakan sedikit nasi.|I left a little rice.|Transitif. Pasangan: 残る.|Transitive; pair: 残る.
+3|のこる|残る|tersisa|to remain, be left over|料理が残ったら、明日食べましょう。|Kalau masakannya tersisa, mari makan besok.|If food is left over, let’s eat it tomorrow.|Intransitif. Pasangan: 残す.|Intransitive; pair: 残す.
+3|チャレンジする|チャレンジする|mencoba tantangan|to try, challenge|タイ料理にチャレンジしてみます。|Saya ingin mencoba masakan Thailand.|I want to try Thai food.||
+3|ざいりょう|材料|bahan (masakan)|ingredient|れいぞう庫の材料で料理を作ります。|Saya memasak memakai bahan di kulkas.|I’ll cook with ingredients in the fridge.||
+3|はんぶん|半分|setengah|half|トマトを半分に切ってください。|Tolong potong tomat menjadi dua/setengah.|Please cut the tomato in half.||
+3|はかる|計る|mengukur, menakar|to measure|スプーンでしおとさとうを計ります。|Saya menakar garam dan gula dengan sendok.|I measure salt and sugar with a spoon.||
+3|まぜる|混ぜる|mencampur, mengaduk|to mix|材料を混ぜます。|Saya mencampur bahan-bahan.|I mix the ingredients.|混ざる (まざる) = tercampur (intransitif).|混ざる = to become mixed.
+3|どうぐ|道具|alat, perkakas|tool, utensil|台所の便利な道具を買いました。|Saya membeli alat dapur yang praktis.|I bought convenient kitchen tools.||
+3|なべ|鍋|panci|pot|鍋に水を入れてください。|Tolong masukkan air ke panci.|Please put water in the pot.|フライパン = wajan; 鍋物 = masakan rebusan panci.|フライパン = frying pan; 鍋物 = hot-pot dish.
+3|ふた|蓋|tutup, penutup|lid|このびんの蓋はどこにありますか。|Di mana tutup botol ini?|Where is the lid for this bottle?||
+3|おさら|お皿|piring|plate|この料理には白い皿を使いましょう。|Untuk masakan ini mari pakai piring putih.|Let’s use a white plate for this dish.||
+3|ちゃわん|茶碗|mangkuk nasi|bowl|この大きい茶碗はだれのですか。|Mangkuk besar ini milik siapa?|Whose large bowl is this?||
+3|よういする|用意する|menyiapkan (barang/keperluan)|to prepare|大きいお皿を用意してください。|Tolong siapkan piring besar.|Please prepare a large plate.|予習=sebelum kelas; 用意=barang; 支度=bersiap; 準備=umum.|予習=pre-study; 用意=things; 支度=get ready; 準備=general.
+3|ならぶ|並ぶ|berbaris, mengantre|to line up|ラーメン屋にたくさんの人が並んでいます。|Banyak orang mengantre di kedai ramen.|Many people are lined up outside the ramen shop.|Intransitif. Pasangan: 並べる.|Intransitive; pair: 並べる.
+3|ならべる|並べる|menjajarkan, menata berbaris|to put in a line|テーブルに料理を並べました。|Saya menata masakan berjajar di meja.|I lined up the dishes on the table.|Transitif. Pasangan: 並ぶ.|Transitive; pair: 並ぶ.
+3|ひ|火|api, panas kompor|heat, fire|火が強いので、少し弱くしてください。|Apinya besar, tolong kecilkan sedikit.|The heat is high, so please lower it.|強火=besar; 中火=sedang; 弱火=kecil.|強火=high; 中火=medium; 弱火=low heat.
+3|やく|焼く|memanggang, membakar|to bake, to grill, cook|魚を10分ぐらい焼きます。|Saya memanggang ikan sekitar 10 menit.|I’ll grill the fish for about 10 minutes.|Transitif. Pasangan: 焼ける.|Transitive; pair: 焼ける.
+3|やける|焼ける|terpanggang, matang dipanggang|to be baked/grilled|もうすぐパンが焼けます。|Sebentar lagi roti selesai dipanggang.|The bread will soon be baked.|Intransitif. Pasangan: 焼く.|Intransitive counterpart of 焼く.
+3|やかん|薬缶|teko, ketel|kettle|やかんに水が入っていますか。|Apakah ada air di dalam teko?|Is there water in the kettle?||
+3|わかす|沸かす|merebus, mendidihkan air|to boil|やかんでお湯を沸かしましょう。|Mari mendidihkan air dengan teko.|Let’s boil water in the kettle.|沸く = mendidih; お湯 = air panas.|沸く = come to a boil; お湯 = hot water.
+3|あたためる|温める|menghangatkan, memanaskan|to heat up|このスープを温めてください。|Tolong hangatkan sup ini.|Please heat up this soup.|温まる = menjadi hangat.|温まる = become warm.
+3|ひやす|冷やす|mendinginkan|to chill, to cool|これをれいぞう庫で30分冷やします。|Saya dinginkan ini di kulkas 30 menit.|I’ll chill this in the fridge for 30 minutes.|冷える = menjadi dingin.|冷える = become cold.
+3|おちゃをいれる|（お茶を）入れる|menyeduh/membuat teh|to make tea|お茶を入れましょうか。|Mau saya buatkan teh?|Shall I make some tea?||
+3|くさる|腐る|membusuk, basi|to go bad, to rot|れいぞう庫の中の肉が腐ってしまいました。|Daging di dalam kulkas sudah membusuk.|The meat in the refrigerator has gone bad.||
+3|すてる|捨てる|membuang|to throw away|この野菜は捨てないでください。|Tolong jangan buang sayuran ini.|Please don’t throw these vegetables away.||
+3|おこめ|お米|beras|rice|パンより米が好きです。|Saya lebih suka nasi/beras daripada roti.|I like rice more than bread.|麦 (むぎ) = gandum/barli.|麦 = barley.
+3|おべんとう|お弁当|bekal makan siang (bento)|boxed lunch|毎日、自分でおべんとうを作っています。|Setiap hari saya membuat bekal sendiri.|I make my own boxed lunch every day.||
+3|おかず|おかず|lauk pauk|side dish|今日のおかずは天ぷらです。|Lauk hari ini adalah tempura.|Today’s side dish is tempura.||
+3|インスタントしょくひん|インスタント食品|makanan instan|instant food|私はインスタント食品をよく食べます。|Saya sering makan makanan instan.|I often eat instant food.||
+3|かんづめ|缶詰|makanan kaleng|canned food|かんづめは料理に便利です。|Makanan kaleng praktis untuk memasak.|Canned food is convenient for cooking.||
+3|かじ|家事|pekerjaan rumah tangga|housework, chores|家事の中で料理がいちばん好きです。|Dari pekerjaan rumah, saya paling suka memasak.|Cooking is my favorite house chore.||
+3|ねだん|値段|harga|price|値段を見てから、くつを買います。|Saya membeli sepatu setelah melihat harga.|I buy shoes after checking the price.||
+3|あがる|上がる|naik, meningkat|to go up, to increase|食料品のねだんが上がりました。|Harga bahan makanan naik.|The price of food has increased.|Lawan: 下がる = turun (intransitif).|Opposite: 下がる = go down.
+3|バーゲン|バーゲン|obral, diskon besar|bargain, sale|明日から夏のバーゲンが始まります。|Mulai besok obral musim panas dimulai.|Summer bargains start tomorrow.||
+3|わりびき|割引|potongan harga, diskon|discount|このレストランは学生の割引があります。|Restoran ini ada diskon mahasiswa.|This restaurant offers a student discount.|学生割引 = diskon mahasiswa.|学生割引 = student discount.
+3|むりょう|無料|gratis|free, no charge|この雑誌は無料です。|Majalah ini gratis.|This magazine is free.|タダ = gratis (kasual); 雑誌 = majalah.|タダ = free (casual); 雑誌 = magazine.
+3|ゆうりょう|有料|berbayar|paid, having a fee|このトイレは有料です。|Toilet ini berbayar.|You have to pay a fee for this toilet.||
+3|さいふ|財布|dompet|wallet|さいふを家にわすれてきました。|Saya lupa membawa dompet dari rumah.|I left my wallet at home.||
+3|レジ|レジ|kasir, meja bayar|cash register|レジの前に10人くらい並んでいます。|Di depan kasir ada sekitar 10 orang mengantre.|About 10 people are lined up at the register.||
+3|けいさんする|計算する|menghitung|to calculate|計算するのに、時間がかかります。|Butuh waktu untuk menghitung.|It takes time to calculate.||
+3|てんいん|店員|pelayan/karyawan toko|store employee|このスーパーの店員は親切です。|Karyawan supermarket ini ramah.|The employees at this supermarket are kind.|親切 = ramah/baik hati.|親切 = kind.
+3|かぞえる|数える|menghitung jumlah (mencacah)|to count|バナナが何本あるか、数えてください。|Tolong hitung ada berapa pisang.|Please count how many bananas there are.|何本 = berapa batang (benda panjang).|何本 = how many (long objects).
+3|はらう|払う|membayar|to pay|どこでお金を払ったらいいですか。|Di mana sebaiknya saya membayar?|Where should I pay?||
+3|サインする|サインする|tanda tangan|to sign, signature|こちらにサインをお願いします。|Silakan tanda tangan di sini.|Please sign here.|署名する = tanda tangan (formal).|署名する = sign (formal).
+3|たりる|足りる|cukup, memadai|to be enough|お金がちょっと足りません。|Uangnya kurang sedikit.|There isn’t quite enough money.||
+3|おつり|お釣り|uang kembalian|change (money)|おつりをもらうのをわすれました。|Saya lupa mengambil uang kembalian.|I forgot to get my change.||
+3|レシート|レシート|struk belanja|receipt|買い物のとき、レシートをもらいます。|Saat belanja saya menerima struk.|I get receipts when shopping.||
+3|りょうしゅうしょ|領収書|kwitansi resmi|formal receipt|レストランでりょうしゅう書をもらいました。|Saya meminta kwitansi resmi di restoran.|I got a formal receipt at the restaurant.||
+3|ふくろ|袋|kantong, tas plastik/kertas|bag|いつもふくろを持って、買い物に行きます。|Saya selalu membawa kantong saat belanja.|I always bring a bag when shopping.|ビニールぶくろ = kantong plastik.|ビニールぶくろ = plastic bag.
+3|とりかえる|取り替える|menukar, mengganti dengan yang baru|to exchange, replace|くつを取りかえてもらいました。|Saya meminta sepatunya ditukar.|I had them exchange the shoes.||
+3|さがす|探す|mencari|to look for|ピンクのセーターをずっとさがしています。|Saya sudah lama mencari sweter pink.|I’ve been looking for a pink sweater.|見つける = menemukan; 見つかる = ditemukan.|見つける = find; 見つかる = be found.
+3|えらぶ|選ぶ|memilih|to choose, to pick|プレゼントをえらぶのはとても楽しいです。|Memilih hadiah sangat menyenangkan.|Choosing a present is fun.||
+3|つつむ|包む|membungkus|to wrap|このシャツを包んでください。|Tolong bungkus kemeja ini.|Please wrap this shirt.||
+3|おかねをおろす|（お金を）下ろす|menarik uang (ATM/bank)|to withdraw money|銀行でお金を下ろします。|Saya menarik uang di bank.|I withdraw money at the bank.|下ろす = transitif; 下りる = turun (intransitif).|下ろす = transitive; 下りる = get off/go down.
+3|うれる|売れる|laku, laris terjual|to sell well|ここのパンはとても売れています。|Roti di sini sangat laris.|The bread here sells really well.|売る = menjual.|売る = to sell.
+3|しょくりょうひん|食料品|bahan/produk makanan|food product|この店の食料品は安いです。|Produk makanan di toko ini murah.|This store’s food products are inexpensive.||
+3|おもちゃ|おもちゃ|mainan|toy|おもちゃ売り場は5階です。|Bagian penjualan mainan ada di lantai 5.|The toy department is on the fifth floor.|人形 (にんぎょう) = boneka.|人形 = doll.
+3|パンフレット|パンフレット|brosur, pamflet|pamphlet, brochure|パンフレットを読んでから、パソコンを買います。|Setelah membaca brosur, saya membeli PC.|I’ll buy a computer after reading the pamphlet.||
+3|にほんせい|日本製|buatan Jepang|Japanese-made|これは日本製のテレビです。|Ini TV buatan Jepang.|This is a Japanese-made TV.|外国製 = buatan luar negeri.|外国製 = foreign-made.
+3|ほんもの|本物|asli, autentik|real, authentic|これが本物なら、高くても買いたいです。|Kalau ini asli, meski mahal saya mau beli.|If this is real, I’d buy it even if expensive.|偽物 (にせもの) = palsu.|偽物 = fake/counterfeit.
+3|ばしょ|場所|tempat, lokasi|place, location|行ってみたい場所がたくさんあります。|Banyak tempat yang ingin saya kunjungi.|There are many places I want to go.||
+3|えきまえ|駅前|depan stasiun|in front of the station|駅前に新しいスーパーができました。|Supermarket baru dibuka di depan stasiun.|A new supermarket opened in front of the station.||
+3|こうばん|交番|pos polisi (koban)|police box|駅前の交番で道を聞きました。|Saya bertanya jalan di pos polisi depan stasiun.|I asked for directions at the police box.||
+3|しやくしょ|市役所|kantor balai kota|city hall|駅から市役所までバスがあります。|Ada bus dari stasiun ke balai kota.|There is a bus from the station to city hall.|区役所 = kantor kecamatan/distrik.|区役所 = ward office.
+3|バスてい|バス停|halte bus|bus stop|うちのすぐ近くにバス停があります。|Tepat dekat rumah ada halte bus.|There is a bus stop right by my house.||
+3|ひろば|広場|alun-alun, lapangan terbuka|plaza, open square|子どもたちと広場で遊びましょう。|Mari bermain bersama anak-anak di lapangan.|Let’s play with the children in the plaza.|畑 (はたけ) = ladang pertanian.|畑 = farm field.
+3|しろ|城|kastil, benteng|castle|この城は450年前に建てられました。|Kastil ini dibangun 450 tahun lalu.|This castle was built 450 years ago.||
+3|じんじゃ|神社|kuil Shinto|shrine|お正月に友だちと神社へ行きました。|Saat Tahun Baru saya ke kuil Shinto bersama teman.|On New Year’s Day, I went to a shrine with my friend.|寺 (てら) = kuil Buddha.|寺 = temple.
+3|きょうかい|教会|gereja|church|近所に古い教会があります。|Di sekitar sini ada gereja tua.|There is an old church in my neighborhood.||
+3|みなと|港|pelabuhan|harbor, port|ときどき港まで散歩します。|Kadang-kadang saya jalan santai sampai pelabuhan.|Sometimes I walk to the harbor.|Nama teluk memakai ～こう (mis. 横浜港).|Bay names read ～こう (e.g. 横浜港).
+3|どうぶつえん|動物園|kebun binatang|zoo|動物園へパンダを見に行きます。|Saya ke kebun binatang melihat panda.|I’m going to the zoo to see pandas.||
+3|びじゅつかん|美術館|museum seni|art museum|休みの日によく美術館へ行きます。|Di hari libur saya sering ke museum seni.|On my days off, I often go to the art museum.|博物館 = museum umum; 美術 = seni rupa.|博物館 = museum; 美術 = fine arts.
+3|ゆうえんち|遊園地|taman hiburan|amusement park|日曜日に家族で遊園地に行きます。|Hari Minggu saya ke taman hiburan bersama keluarga.|My family is going to the amusement park on Sunday.||
+3|スキーじょう|スキー場|resor / area ski|ski resort|あと1時間でスキー場に着きます。|Satu jam lagi tiba di resor ski.|We arrive at the ski resort in one hour.||
+3|おんせん|温泉|pemandian air panas|hot springs|日本にはたくさんの温泉があります。|Di Jepang ada banyak pemandian air panas.|There are many hot springs in Japan.||
+3|ちゅうしゃじょう|駐車場|tempat parkir|parking lot|マンションに広い駐車場があります。|Di kondominium ada tempat parkir luas.|There is a big parking lot at the condo.|駐車禁止 = dilarang parkir.|駐車禁止 = no parking.
+3|おくじょう|屋上|atap gedung (rooftop)|rooftop|このビルの屋上には出られません。|Tidak boleh keluar ke atap gedung ini.|You can’t go out on the rooftop of this building.||
+3|ちか|地下|bawah tanah, basemen|basement, underground|デパートの地下でケーキを買います。|Saya membeli kue di basemen mal.|I’m buying a cake in the department store basement.|地下鉄 (ちかてつ) = kereta bawah tanah.|地下鉄 = subway.
+3|いなか|田舎|pedesaan, kampung halaman|countryside|いなかに住みたいです。|Saya ingin tinggal di pedesaan.|I want to live in the countryside.|都会 = kota besar; 故郷 = kampung halaman.|都会 = city; 故郷 = hometown.
+3|こうがい|郊外|pinggiran kota|suburbs|去年、東京の郊外にひっこしました。|Tahun lalu saya pindah ke pinggiran Tokyo.|I moved to the suburbs of Tokyo last year.||
+3|ほうげん|方言|dialek daerah|dialect|私のいなかには方言があります。|Di kampung halaman saya ada dialek lokal.|My countryside has its own dialect.|関西弁 = dialek Kansai; 東北弁 = dialek Tohoku.|関西弁 = Kansai dialect.
+3|きんえんする|禁煙する|dilarang merokok|no smoking|ここは禁煙ですから、あちらでどうぞ。|Di sini dilarang merokok, silakan di sebelah sana.|No smoking here; please over there.|喫煙する = merokok.|喫煙する = to smoke.
+3|たちいりきんし|立入禁止|dilarang masuk|no entrance|ここは立入禁止です。|Di sini dilarang masuk.|Entrance is prohibited here.|使用禁止 = dilarang digunakan.|使用禁止 = do not use.
+3|とおり|通り|jalan raya|street, road|ここが町でいちばん広い通りです。|Ini jalan terlebar di kota.|This is the widest street in the city.||
+3|みぎがわ|右側|sisi kanan|right side|この道の右側に銀行があります。|Di sisi kanan jalan ini ada bank.|There is a bank on the right side of this street.|左側 = sisi kiri; 両側 = kedua sisi.|左側 = left side; 両側 = both sides.
+3|あいだ|間|di antara|in between|花屋と本屋の間にカフェがあります。|Di antara toko bunga dan toko buku ada kafe.|There is a café between the flower shop and bookstore.||
+3|まんなか|真ん中|di tengah-tengah|center, middle|町の真ん中に大きい公園があります。|Di tengah kota ada taman besar.|There is a large park in the middle of the city.||
+3|むこう|向こう|di seberang / sana|on the other side|山の向こうにホテルができました。|Hotel dibuka di seberang gunung.|A hotel opened on the other side of the mountain.||
+3|たずねる|尋ねる|bertanya (jalan/hal)|to ask, to inquire|おばあさんに道をたずねられました。|Seorang nenek menanyakan jalan kepada saya.|An old woman asked me for directions.||
+3|よる|寄る|mampir, singgah|to stop by|学校へ行く前に銀行に寄りました。|Sebelum ke sekolah saya mampir ke bank.|I stopped by the bank before going to school.||
+3|ビルができる|（ビルが）出来る|(gedung) dibangun/dibuka|to be built/opened|駅の前に大きいビルができました。|Gedung besar berdiri di depan stasiun.|A large building opened in front of the station.|できる (出来る) = selesai/dibangun/dibuka tergantung konteks.|できる = completed/built/opened depending on context.
+`.trim();
+
+    const VOCAB = RAW_VOCAB.split("\n").map((line) => {
+      const [ch, r, k, id, en, jp, jpId, jpEn, noteId, noteEn] = line.split("|");
+      return { ch: Number(ch), r, k, id, en, jp, jpId, jpEn, noteId: noteId || "", noteEn: noteEn || "" };
+    });
+
+    // Homophone disambiguation hints for Hiragana -> Kanji mode
+    const HOMOPHONE_CUE = {
+      "建てる": { id: "membangun", en: "to build" },
+      "立てる": { id: "mendirikan benda", en: "to stand sth up" },
+      "建つ": { id: "dibangun", en: "to be built" },
+      "立つ": { id: "berdiri", en: "to stand" },
+      "易しい": { id: "mudah", en: "easy" },
+      "優しい": { id: "baik hati", en: "kind, gentle" }
+    };
+
+    const KANJI_RE = /[\u4E00-\u9FFF]/;
+
+    // =========================================================================
+    // 2. CURATED MULTI-BLANK SENTENCE BANK (60 entries: 20 Ch1 + 20 Ch2 + 20 Ch3)
+    // Every item supports 1, 2, or 3 blank slots dynamically!
+    // =========================================================================
+    const CLOZE_BANK = [
+      // --- CHAPTER 1 (20) ---
+      { ch:1, t:"{0}は{1}出た{2}です。", b:[{a:"電車",p:["バス","車","荷物","時計"]},{a:"たった今",p:["もうすぐ","毎年","昔","いつか"]},{a:"ところ",p:["もの","こと","あと","まえ"]}], hId:"Kereta baru saja berangkat.", hEn:"The train just left.", eId:"たった今 cocok dengan ～たところです (baru saja).", eEn:"たった今 pairs with ～たところです (just happened)." },
+      { ch:1, t:"空が暗くなって、{0}雨が{1}{2}です。", b:[{a:"今にも",p:["さっき","昔","毎年","ずっと"]},{a:"降り",p:["乾き","動き","消え","鳴り"]},{a:"そう",p:["よう","はず","ため","こと"]}], hId:"Langit menjadi gelap, sepertinya sebentar lagi hujan.", hEn:"The sky is dark, it looks like it could rain any moment.", eId:"今にも + Vます形そう artinya 'tampak hampir terjadi'.", eEn:"今にも + V-stem そう means 'looks about to happen'." },
+      { ch:1, t:"{0}、{1}になりたいと{2}います。", b:[{a:"将来",p:["昔","一昨日","平日","今夜"]},{a:"医者",p:["住所","家賃","玄関","家具"]},{a:"思って",p:["飼って","貼って","飾って","消して"]}], hId:"Di masa depan saya ingin menjadi dokter.", hEn:"In the future I want to become a doctor.", eId:"将来 dipakai untuk masa depan pribadi.", eEn:"将来 is used for an individual's future." },
+      { ch:1, t:"{0}、ここ{1}{2}でした。", b:[{a:"昔",p:["将来","今夜","再来週","来月"]},{a:"は",p:["を","に","で","へ"]},{a:"海",p:["棚","壁","瓶","缶"]}], hId:"Dulu tempat ini adalah laut.", hEn:"In the past this place was an ocean.", eId:"昔 menunjukkan masa lalu yang jauh.", eEn:"昔 refers to a long time ago." },
+      { ch:1, t:"{0}、スペイン語{1}{2}います。", b:[{a:"最近",p:["昔","おととい","今夜","最初"]},{a:"を",p:["が","に","で","と"]},{a:"勉強して",p:["眠って","乾かして","片づけて","飾って"]}], hId:"Belakangan ini saya sedang belajar bahasa Spanyol.", hEn:"Recently I have been studying Spanish.", eId:"最近 bisa dipakai untuk aksi yang sedang berlangsung.", eEn:"最近 can be used for ongoing actions." },
+      { ch:1, t:"{0}家族{1}世界旅行を{2}です。", b:[{a:"いつか",p:["さっき","毎年","平日","昨日"]},{a:"で",p:["を","に","へ","が"]},{a:"したい",p:["飼いたい","建てたい","消したい","鳴りたい"]}], hId:"Suatu hari nanti saya ingin keliling dunia bersama keluarga.", hEn:"Someday I want to travel around the world with my family.", eId:"家族で berarti bersama keluarga.", eEn:"家族で means together with family." },
+      { ch:1, t:"{0}の{1}は{2}が人が多いです。", b:[{a:"このあたり",p:["昔","将来","今度","先週"]},{a:"昼間",p:["夕方","夜中","昨日","今夜"]},{a:"は",p:["を","に","で","へ"]}], hId:"Sekitar sini ramai saat siang hari.", hEn:"This area is crowded during the daytime.", eId:"昼間 berarti siang hari.", eEn:"昼間 means daytime." },
+      { ch:1, t:"{0}土曜日は友だち{1}テニスを{2}います。", b:[{a:"毎週",p:["一昨日","再来年","今度","最初"]},{a:"と",p:["を","で","に","が"]},{a:"して",p:["建てて","届けて","乾かして","消して"]}], hId:"Setiap hari Sabtu saya bermain tenis bersama teman.", hEn:"Every Saturday I play tennis with my friend.", eId:"毎週 berarti setiap minggu.", eEn:"毎週 means every week." },
+      { ch:1, t:"{0}は仕事{1}とても{2}です。", b:[{a:"平日",p:["週末","最初","最後","夜中"]},{a:"が",p:["を","に","へ","で"]},{a:"いそがしい",p:["涼しい","広い","明るい","優しい"]}], hId:"Di hari kerja pekerjaan sangat sibuk.", hEn:"On weekdays work is very busy.", eId:"平日 artinya hari kerja (Senin–Jumat).", eEn:"平日 means weekdays." },
+      { ch:1, t:"テストの{0}に教室{1}出ては{2}。", b:[{a:"最中",p:["最初","最後","平日","昼間"]},{a:"を",p:["に","で","が","と"]},{a:"いけません",p:["ください","あります","みます","なります"]}], hId:"Dilarang keluar kelas di tengah-tengah ujian.", hEn:"Do not leave the classroom during the test.", eId:"～の最中に artinya di tengah-tengah melakukan sesuatu.", eEn:"～の最中に means in the middle of doing something." },
+      { ch:1, t:"両親{0}{1}をかけては{2}。", b:[{a:"に",p:["を","で","が","と"]},{a:"心配",p:["住所","習慣","家賃","日記"]},{a:"いけません",p:["なります","あります","きます","みます"]}], hId:"Jangan membuat orang tua khawatir.", hEn:"You must not make your parents worry.", eId:"心配をかける adalah ungkapan 'membuat khawatir'.", eEn:"心配をかける means to cause worry." },
+      { ch:1, t:"テストで100点を{0}、父{1}{2}。", b:[{a:"とって",p:["飼って","貼って","飾って","立って"]},{a:"に",p:["を","で","が","へ"]},{a:"褒められました",p:["叱られました","起こされました","動かされました","消されました"]}], hId:"Saya mendapat nilai 100 dan dipuji ayah.", hEn:"I got 100 points on the test and was praised by my father.", eId:"褒める (memuji) bentuk pasif → 褒められる.", eEn:"褒める (praise) passive form → 褒められる." },
+      { ch:1, t:"このアパート{0}ペット{1}{2}。", b:[{a:"で",p:["に","を","へ","と"]},{a:"は",p:["を","に","で","へ"]},{a:"飼えません",p:["建ちません","乾きません","消えません","届きません"]}], hId:"Di apartemen ini tidak boleh memelihara hewan.", hEn:"You cannot keep pets in this apartment.", eId:"飼う artinya memelihara hewan.", eEn:"飼う means to keep/raise an animal." },
+      { ch:1, t:"将来、{0}家{1}{2}です。", b:[{a:"大きい",p:["寒い","甘い","苦い","眠い"]},{a:"を",p:["が","に","で","と"]},{a:"建てたい",p:["立てたい","建ちたい","立ちたい","乾きたい"]}], hId:"Kelak saya ingin membangun rumah besar.", hEn:"In the future I want to build a big house.", eId:"建てる (transitif) memakai を untuk bangunan.", eEn:"建てる (transitive) takes を for buildings." },
+      { ch:1, t:"出かけるとき{0}{1}を{2}ください。", b:[{a:"は",p:["を","に","で","へ"]},{a:"かぎ",p:["ごみ","えさ","たな","かべ"]},{a:"かけて",p:["つけて","おして","だして","けして"]}], hId:"Saat keluar rumah tolong kunci pintu.", hEn:"Please lock the door when you go out.", eId:"かぎをかける berarti mengunci pintu.", eEn:"かぎをかける means to lock a door." },
+      { ch:1, t:"友だちが{0}ので、部屋{1}{2}。", b:[{a:"来る",p:["消える","乾く","鳴る","眠る"]},{a:"を",p:["が","に","で","へ"]},{a:"片づけました",p:["片づきました","建ちました","届きました","起きました"]}], hId:"Karena teman mau datang, saya merapikan kamar.", hEn:"Because my friend is coming, I tidied my room.", eId:"片付ける (transitif) berpasangan dengan partikel を.", eEn:"片付ける (transitive) takes the particle を." },
+      { ch:1, t:"教室を{0}ときは電気{1}{2}ください。", b:[{a:"出る",p:["入る","立つ","眠る","乾く"]},{a:"を",p:["が","に","で","へ"]},{a:"消して",p:["消えて","つけて","鳴って","貼って"]}], hId:"Saat keluar kelas tolong matikan lampu.", hEn:"Please turn off the light when leaving the classroom.", eId:"消す (transitif) untuk mematikan lampu.", eEn:"消す (transitive) is used to turn off lights." },
+      { ch:1, t:"{0}が{1}ので、もうタオルが{2}。", b:[{a:"天気",p:["玄関","家具","住所","布団"]},{a:"いい",p:["暗い","狭い","重い","苦い"]},{a:"かわきました",p:["かわかしました","消えました","鳴りました","建ちました"]}], hId:"Cuacanya bagus, jadi handuknya sudah kering.", hEn:"The weather is nice, so the towel already dried.", eId:"乾く (intransitif) memakai partikel が.", eEn:"乾く (intransitive) takes が." },
+      { ch:1, t:"{0}の間{1}{2}が来たようです。", b:[{a:"留守",p:["平日","最初","最後","夜中"]},{a:"に",p:["を","で","が","と"]},{a:"宅配便",p:["洗濯機","管理人","押し入れ","引き出し"]}], hId:"Sepertinya paket datang saat saya tidak di rumah.", hEn:"It seems a delivery came while I was away.", eId:"留守の間に = selama sedang tidak di rumah.", eEn:"留守の間に = while away from home." },
+      { ch:1, t:"小学生の{0}から{1}を{2}います。", b:[{a:"とき",p:["あいだ","あと","まえ","ごろ"]},{a:"日記",p:["家賃","住所","習慣","玄関"]},{a:"つけて",p:["かけて","おして","たてて","かざって"]}], hId:"Saya menulis diari sejak SD.", hEn:"I have been keeping a diary since elementary school.", eId:"日記をつける = menulis buku harian.", eEn:"日記をつける = to keep a diary." },
+
+      // --- CHAPTER 2 (20) ---
+      { ch:2, t:"妹{0}{1}に{2}します。", b:[{a:"が",p:["を","に","で","と"]},{a:"中学校",p:["事務所","工場","本社","受付"]},{a:"入学",p:["卒業","出張","遅刻","残業"]}], hId:"Adik perempuan saya masuk SMP.", hEn:"My little sister enters junior high school.", eId:"入学する = masuk/mendaftar sekolah.", eEn:"入学する = to enter a school." },
+      { ch:2, t:"父は30年前、この{0}{1}{2}しました。", b:[{a:"高校",p:["工場","会議","日記","玄関"]},{a:"を",p:["が","に","で","と"]},{a:"卒業",p:["入学","出席","欠席","遅刻"]}], hId:"Ayah lulus dari SMA ini 30 tahun lalu.", hEn:"My father graduated from this high school 30 years ago.", eId:"卒業する menggunakan partikel を.", eEn:"卒業する takes を for the school graduated from." },
+      { ch:2, t:"4月{0}学校{1}{2}。", b:[{a:"に",p:["を","で","と","へ"]},{a:"が",p:["を","に","で","へ"]},{a:"始まります",p:["始めます","決めます","戻します","調べます"]}], hId:"Sekolah dimulai pada bulan April.", hEn:"School starts in April.", eId:"始まる (intransitif) memakai partikel が.", eEn:"始まる (intransitive) takes が." },
+      { ch:2, t:"先生{0}質問{1}{2}。", b:[{a:"の",p:["に","を","で","と"]},{a:"に",p:["を","で","が","へ"]},{a:"答えます",p:["質問します","卒業します","出張します","決めます"]}], hId:"Saya menjawab pertanyaan guru.", hEn:"I answer the teacher's question.", eId:"～に答える = menjawab sesuatu.", eEn:"～に答える = to answer (a question)." },
+      { ch:2, t:"毎日、バス{0}学校{1}{2}います。", b:[{a:"で",p:["に","を","が","と"]},{a:"に",p:["を","で","が","と"]},{a:"通って",p:["戻って","残って","困って","寄って"]}], hId:"Setiap hari saya pergi ke sekolah naik bus.", hEn:"Every day I commute to school by bus.", eId:"通う artinya rutin menghadiri/pulang-pergi.", eEn:"通う means to commute/attend regularly." },
+      { ch:2, t:"{0}問題{1}{2}しまいました。", b:[{a:"やさしい",p:["きびしい","えらい","ねっしんな","まじめな"]},{a:"を",p:["が","に","で","と"]},{a:"間違えて",p:["調べて","まとめて","答えて","頼んで"]}], hId:"Saya salah menjawab soal yang mudah.", hEn:"I made a mistake on an easy question.", eId:"間違える = membuat kesalahan.", eEn:"間違える = to make a mistake." },
+      { ch:2, t:"田中先生{0}とても{1}で、{2}です。", b:[{a:"は",p:["を","に","で","へ"]},{a:"熱心",p:["複雑","無理","簡単","必要"]},{a:"優しい",p:["易しい","眠い","苦い","厚い"]}], hId:"Guru Tanaka sangat antusias dan baik hati.", hEn:"Tanaka-sensei is very enthusiastic and kind.", eId:"優しい = baik hati/ramah (bukan 易しい = mudah).", eEn:"優しい = kind/gentle (vs 易しい = easy)." },
+      { ch:2, t:"{0}大学{1}{2}ました。", b:[{a:"行きたかった",p:["食べかった","飲みかった","寝かった","暑かった"]},{a:"に",p:["を","で","が","と"]},{a:"受かり",p:["下がり","始まり","決まり","戻り"]}], hId:"Saya diterima di universitas yang saya inginkan.", hEn:"I was accepted to the university I wanted.", eId:"大学に受かる / 合格する = diterima di universitas.", eEn:"受かる / 合格する = to pass/be accepted." },
+      { ch:2, t:"医者になる{0}、{1}{2}に入りました。", b:[{a:"ために",p:["まえに","あいだに","ときに","うちに"]},{a:"医学部",p:["文学部","事務所","工場","受付"]},{a:"に",p:["を","で","が","と"]}], hId:"Untuk menjadi dokter, saya masuk fakultas kedokteran.", hEn:"To become a doctor, I entered the medical department.", eId:"～ために menyatakan tujuan.", eEn:"～ために expresses purpose." },
+      { ch:2, t:"かぜ{0}授業{1}{2}しました。", b:[{a:"で",p:["を","に","へ","と"]},{a:"を",p:["が","に","で","へ"]},{a:"欠席",p:["出席","卒業","入学","計算"]}], hId:"Saya tidak masuk kelas karena flu.", hEn:"I was absent from class because of a cold.", eId:"欠席する = absen / tidak hadir.", eEn:"欠席する = to be absent." },
+      { ch:2, t:"レポートの{0}は{1}{2}です。", b:[{a:"締め切り",p:["給料","名刺","受付","設備"]},{a:"明日",p:["昨日","おととい","去年","昔"]},{a:"まで",p:["から","しか","だけ","ごろ"]}], hId:"Tenggat waktu laporan sampai besok.", hEn:"The deadline for the report is tomorrow.", eId:"締め切り berarti tenggat waktu (deadline).", eEn:"締め切り means deadline." },
+      { ch:2, t:"わからないこと{0}自分で{1}{2}。", b:[{a:"は",p:["を","に","で","へ"]},{a:"調べて",p:["戻して","押して","足して","混ぜて"]},{a:"ください",p:["います","あります","なります","みます"]}], hId:"Hal yang tidak tahu silakan cari tahu sendiri.", hEn:"Please look up what you don't know by yourself.", eId:"調べる = mencari tahu / menyelidiki.", eEn:"調べる = to look up / investigate." },
+      { ch:2, t:"{0}しないと、ことばが{1}{2}。", b:[{a:"復習",p:["予習","実験","出張","残業"]},{a:"おぼえられ",p:["わすれられ","かえられ","だせられ","おこられ"]},{a:"ません",p:["ました","ます","ましょう","たいです"]}], hId:"Kalau tidak diulang, kosakata tidak akan hafal.", hEn:"If you don't review, you won't memorize the words.", eId:"復習 = mengulang pelajaran (review).", eEn:"復習 = review after class." },
+      { ch:2, t:"私はIT{0}会社{1}{2}います。", b:[{a:"の",p:["に","を","で","と"]},{a:"に",p:["を","で","が","へ"]},{a:"勤めて",p:["戻って","急いで","慣れて","頼んで"]}], hId:"Saya bekerja di perusahaan IT.", hEn:"I work for an IT company.", eId:"勤める umumnya memakai partikel に.", eEn:"勤める usually takes に for the company." },
+      { ch:2, t:"{0}の{1}に{2}があります。", b:[{a:"夏",p:["朝","夜","昨日","毎日"]},{a:"冬",p:["春","昼","今日","明日"]},{a:"ボーナス",p:["ルール","プリント","レポート","ファイル"]}], hId:"Ada bonus di musim panas dan musim dingin.", hEn:"There are bonuses in summer and winter.", eId:"ボーナス = bonus gaji.", eEn:"ボーナス = bonus." },
+      { ch:2, t:"今日の{0}は午後3時{1}{2}です。", b:[{a:"会議",p:["休憩","出張","残業","受付"]},{a:"から",p:["まで","より","しか","だけ"]},{a:"の予定",p:["のおかげ","のせい","のため","のこと"]}], hId:"Rapat hari ini dijadwalkan mulai jam 3 sore.", hEn:"Today's meeting is scheduled from 3:00 PM.", eId:"会議 = rapat; 会議室 = ruang rapat.", eEn:"会議 = meeting; 会議室 = meeting room." },
+      { ch:2, t:"新聞を{0}、ここ{1}{2}ください。", b:[{a:"読んだら",p:["書いたら","買ったら","寝たら","行ったら"]},{a:"に",p:["を","で","が","へ"]},{a:"戻して",p:["戻って","決まって","始まって","消えて"]}], hId:"Setelah membaca koran, tolong kembalikan ke sini.", hEn:"After reading the newspaper, please return it here.", eId:"戻す (transitif) artinya mengembalikan benda.", eEn:"戻す (transitive) means to return something." },
+      { ch:2, t:"会議{0}時間{1}{2}ましょう。", b:[{a:"の",p:["に","を","で","へ"]},{a:"を",p:["が","に","で","と"]},{a:"決め",p:["決まり","戻り","慣れ","急ぎ"]}], hId:"Mari kita tentukan waktu rapatnya.", hEn:"Let's decide the time of the meeting.", eId:"決める (transitif) menggunakan partikel を.", eEn:"決める (transitive) takes を." },
+      { ch:2, t:"1分でも{0}しては{1}{2}。", b:[{a:"遅刻",p:["休憩","出席","予約","支度"]},{a:"いけ",p:["なり","あり","き","み"]},{a:"ません",p:["ます","ました","たい","ない"]}], hId:"Dilarang terlambat meski hanya 1 menit.", hEn:"You must not be late even by one minute.", eId:"遅刻する = datang terlambat.", eEn:"遅刻する = to be late." },
+      { ch:2, t:"最近、やっと{0}{1}{2}ました。", b:[{a:"仕事",p:["名刺","規則","方法","工場"]},{a:"に",p:["を","で","が","へ"]},{a:"慣れ",p:["急ぎ","頼み","手伝い","戻し"]}], hId:"Belakangan ini akhirnya saya terbiasa dengan pekerjaan.", hEn:"Recently I finally got used to my job.", eId:"～に慣れる = terbiasa dengan sesuatu.", eEn:"～に慣れる = to get used to ~." },
+
+      // --- CHAPTER 3 (20) ---
+      { ch:3, t:"{0}に{1}へ{2}と思っています。", b:[{a:"夏休み",p:["昨日","おととい","毎日","平日"]},{a:"海外",p:["国内","玄関","台所","廊下"]},{a:"行きたい",p:["飼いたい","乾きたい","消したい","足したい"]}], hId:"Saat liburan musim panas saya ingin pergi ke luar negeri.", hEn:"I want to go overseas during summer vacation.", eId:"海外 = luar negeri; lawan katanya 国内.", eEn:"海外 = overseas; opposite is 国内." },
+      { ch:3, t:"ここから{0}{1}はほんとうに{2}ですね。", b:[{a:"見る",p:["食べる","寝る","書く","買う"]},{a:"景色",p:["値段","材料","財布","道具"]},{a:"きれい",p:["苦い","厚い","狭い","厳しい"]}], hId:"Pemandangan yang terlihat dari sini benar-benar indah ya.", hEn:"The scenery seen from here is really beautiful.", eId:"景色 berarti pemandangan.", eEn:"景色 means scenery." },
+      { ch:3, t:"早く{0}を{1}したほうが{2}です。", b:[{a:"ホテル",p:["ガイドブック","時刻表","レシート","パンフレット"]},{a:"予約",p:["両替","出発","到着","帰国"]},{a:"いい",p:["悪い","安い","遠い","遅い"]}], hId:"Sebaiknya cepat memesan hotel.", hEn:"You should make a hotel reservation soon.", eId:"予約する = memesan / reservasi.", eEn:"予約する = to reserve." },
+      { ch:3, t:"どこ{0}日本円{1}{2}したらいいですか。", b:[{a:"で",p:["に","を","が","と"]},{a:"に",p:["を","で","が","へ"]},{a:"両替",p:["予約","見学","乾杯","計算"]}], hId:"Di mana sebaiknya menukar uang ke yen Jepang?", hEn:"Where should I exchange money into Japanese yen?", eId:"両替する = menukar mata uang.", eEn:"両替する = to exchange money." },
+      { ch:3, t:"飛行機{0}もうすぐ{1}{2}。", b:[{a:"が",p:["を","に","で","と"]},{a:"出発",p:["到着","帰国","予約","計算"]},{a:"します",p:["います","あります","なります","きます"]}], hId:"Pesawat akan segera berangkat.", hEn:"The plane will depart soon.", eId:"出発する = berangkat; 到着する = tiba.", eEn:"出発する = depart; 到着する = arrive." },
+      { ch:3, t:"あの{0}旅館{1}{2}みたいです。", b:[{a:"有名な",p:["複雑な","無理な","簡単な","無料の"]},{a:"に",p:["を","で","が","と"]},{a:"泊まって",p:["寄って","並んで","包んで","選んで"]}], hId:"Saya ingin mencoba menginap di ryokan terkenal itu.", hEn:"I want to stay at that famous Japanese-style inn.", eId:"旅館に泊まる = menginap di ryokan.", eEn:"泊まる = to stay overnight." },
+      { ch:3, t:"あの店{0}2000円{1}{2}です。", b:[{a:"は",p:["を","に","で","へ"]},{a:"で",p:["に","を","が","と"]},{a:"食べ放題",p:["予約","割引","有料","無料"]}], hId:"Restoran itu makan sepuasnya seharga 2000 yen.", hEn:"That restaurant is all-you-can-eat for 2,000 yen.", eId:"食べ放題 = makan sepuasnya.", eEn:"食べ放題 = all-you-can-eat." },
+      { ch:3, t:"たんじょう日{0}友だち{1}{2}してくれました。", b:[{a:"に",p:["を","で","が","と"]},{a:"が",p:["を","に","で","へ"]},{a:"ごちそう",p:["ちゅうもん","かんぱい","よやく","けいさん"]}], hId:"Saat ulang tahun, teman mentraktir saya makan.", hEn:"On my birthday my friend treated me to a meal.", eId:"ごちそうする = mentraktir makan.", eEn:"ごちそうする = to treat someone to a meal." },
+      { ch:3, t:"{0}は{1}ので、あまり{2}ません。", b:[{a:"ビール",p:["ケーキ","サラダ","お茶","水"]},{a:"にがい",p:["あまい","おいしい","やすい","あつい"]},{a:"飲み",p:["食べ","買い","見","聞き"]}], hId:"Bir pahit jadi saya jarang meminumnya.", hEn:"Beer is bitter, so I don't drink it much.", eId:"苦い berarti pahit.", eEn:"苦い means bitter." },
+      { ch:3, t:"料理{0}{1}たら、明日{2}ましょう。", b:[{a:"が",p:["を","に","で","と"]},{a:"残っ",p:["残し","混ぜ","並べ","焼き"]},{a:"食べ",p:["飲み","買い","捨て","選び"]}], hId:"Kalau masakannya tersisa, mari makan besok.", hEn:"If there is leftover food, let's eat it tomorrow.", eId:"残る (intransitif) menggunakan partikel が.", eEn:"残る (intransitive) takes が." },
+      { ch:3, t:"やかん{0}お湯{1}{2}ましょう。", b:[{a:"で",p:["に","を","が","と"]},{a:"を",p:["が","に","で","へ"]},{a:"沸かし",p:["冷やし","温め","混ぜ","計り"]}], hId:"Mari mendidihkan air dengan teko.", hEn:"Let's boil water in the kettle.", eId:"お湯を沸かす = mendidihkan air.", eEn:"お湯を沸かす = to boil water." },
+      { ch:3, t:"食料品{0}{1}が{2}ました。", b:[{a:"の",p:["に","を","で","と"]},{a:"ねだん",p:["りょう","あじ","におい","かじ"]},{a:"上がり",p:["売り","買い","足り","残り"]}], hId:"Harga bahan makanan naik.", hEn:"The price of food products went up.", eId:"値段が上がる = harga naik.", eEn:"値段が上がる = price increases." },
+      { ch:3, t:"このレストラン{0}学生{1}{2}があります。", b:[{a:"は",p:["を","に","で","へ"]},{a:"の",p:["に","を","で","と"]},{a:"割引",p:["有料","無料","お釣り","財布"]}], hId:"Restoran ini ada diskon mahasiswa.", hEn:"This restaurant has a student discount.", eId:"学生割引 = diskon mahasiswa.", eEn:"学生割引 = student discount." },
+      { ch:3, t:"{0}がちょっと{1}{2}。", b:[{a:"お金",p:["お皿","茶碗","鍋","蓋"]},{a:"足り",p:["売り","上がり","並び","残り"]},{a:"ません",p:["ます","ました","たい","ない"]}], hId:"Uangnya kurang sedikit.", hEn:"There isn't quite enough money.", eId:"足りる = cukup; 足りません = tidak cukup.", eEn:"足りる = to be enough." },
+      { ch:3, t:"銀行{0}お金{1}{2}ます。", b:[{a:"で",p:["に","を","が","と"]},{a:"を",p:["が","に","で","へ"]},{a:"下ろし",p:["下り","払い","数え","包み"]}], hId:"Saya menarik uang di bank.", hEn:"I withdraw money at the bank.", eId:"お金を下ろす = menarik uang (ATM/bank).", eEn:"お金を下ろす = to withdraw money." },
+      { ch:3, t:"{0}の{1}で道{2}聞きました。", b:[{a:"駅前",p:["屋上","地下","田舎","郊外"]},{a:"交番",p:["神社","教会","港","城"]},{a:"を",p:["が","に","で","と"]}], hId:"Saya bertanya jalan di pos polisi depan stasiun.", hEn:"I asked for directions at the police box in front of the station.", eId:"交番 = pos polisi (koban).", eEn:"交番 = police box." },
+      { ch:3, t:"お正月{0}友だちと{1}{2}行きました。", b:[{a:"に",p:["を","で","が","と"]},{a:"神社",p:["空港","市場","病院","銀行"]},{a:"へ",p:["を","で","が","と"]}], hId:"Saat Tahun Baru saya pergi ke kuil Shinto bersama teman.", hEn:"On New Year's Day I went to a shrine with my friend.", eId:"神社 = kuil Shinto; 寺 = kuil Buddha.", eEn:"神社 = shrine; 寺 = temple." },
+      { ch:3, t:"ここは{0}ですから、{1}で{2}。", b:[{a:"禁煙",p:["立入禁止","駐車禁止","無料","有料"]},{a:"あちら",p:["ここ","これ","どれ","いつ"]},{a:"どうぞ",p:["だめ","むり","べつ","すぐ"]}], hId:"Di sini dilarang merokok, silakan di sebelah sana.", hEn:"No smoking here, please go over there.", eId:"禁煙 = dilarang merokok.", eEn:"禁煙 = no smoking." },
+      { ch:3, t:"花屋と本屋{0}{1}にカフェが{2}。", b:[{a:"の",p:["に","を","で","と"]},{a:"間",p:["向こう","右側","左側","屋上"]},{a:"あります",p:["います","します","なります","きます"]}], hId:"Di antara toko bunga dan toko buku ada kafe.", hEn:"There is a café between the flower shop and bookstore.", eId:"AとBの間に = di antara A dan B.", eEn:"AとBの間に = between A and B." },
+      { ch:3, t:"学校へ{0}前に銀行{1}{2}ました。", b:[{a:"行く",p:["食べる","寝る","買う","読む"]},{a:"に",p:["を","で","が","へ"]},{a:"寄り",p:["泊まり","並び","帰り","足り"]}], hId:"Sebelum ke sekolah saya mampir ke bank.", hEn:"Before going to school I stopped by the bank.", eId:"～に寄る = mampir / singgah.", eEn:"～に寄る = to stop by." }
+    ];
+
+    // =========================================================================
+    // 3. STATE & I18N
+    // =========================================================================
+    const state = {
+      lang: "id",
+      chapter: "all",       // all | 1 | 2 | 3
+      mode: "mixed",        // mixed | kanji | meaning | blank
+      kanjiDir: "both",     // both | k2f | f2k
+      meaningDir: "both",   // both | j2m | m2j
+      blankCount: 1,        // 1 | 2 | 3
+      choiceCount: 4,       // 2..5
+      totalQ: 10,           // 5..20
+      questions: [],
+      idx: 0,
+      score: 0,
+      history: [],
+      answered: false,
+      startTime: 0,
+      reviewFilter: "all"
+    };
+
+    const I18N = {
+      id: {
+        appSub: "419 Kosakata · Hajimete no Nihongo",
+        setupTitle: "Pengaturan Latihan",
+        setupDesc: "Pilih chapter, tipe soal, arah pertanyaan, dan jumlah soal.",
+        openDict: "📖 Kamus Ringkas",
+        chapterLabel: "Pilih Chapter",
+        chAll: "Semua (Ch 1–3)",
+        typeLabel: "Tipe Soal",
+        mixedTitle: "Campuran",
+        mixedDesc: "Kombinasi Kanji, Arti & Kalimat Kosong",
+        kanjiTitle: "Kanji ↔ Furigana",
+        kanjiDesc: "Pilih arah bacaan atau penulisan kanji",
+        meaningTitle: "Kosakata ↔ Arti",
+        meaningDesc: "Pilih arah kosakata atau terjemahan",
+        blankTitle: "Mengisi Kalimat Kosong",
+        blankDesc: "Lengkapi 1–3 bagian kosong pada kalimat",
+        dirLabel: "Pilih Arah Soal",
+        both: "Acak (Keduanya)",
+        j2m: "Kanji/Furigana → Arti",
+        m2j: "Arti → Kanji/Furigana",
+        blankCountLabel: "Jumlah Bagian Kosong",
+        choiceLabel: "Jumlah Pilihan Ganda",
+        totalLabel: "Jumlah Soal",
+        startBtn: "Mulai Latihan",
+        stripCloze: "Bank Multi-Blank: 60 kalimat",
+        backBtn: "← Pengaturan",
+        qLabel: "Soal",
+        scoreLabel: "Skor",
+        hintShow: "Tampilkan Terjemahan",
+        hintHide: "Sembunyikan Terjemahan",
+        kbdHint: "Pintasan: tekan angka 1–5 untuk menjawab, Enter untuk lanjut",
+        nextBtn: "Soal Berikutnya",
+        finishBtn: "Lihat Ringkasan",
+        okMsg: "✓ Benar!",
+        errMsg: "✕ Kurang tepat",
+        yourAns: "Jawabanmu:",
+        correctAns: "Jawaban Benar:",
+        reviewTitle: "Rangkuman Jawaban",
+        revAll: "Semua",
+        revWrong: "Salah Saja",
+        retryBtn: "Latihan Lagi",
+        retryWrongBtn: "Ulangi Soal Salah",
+        sumSetupBtn: "Kembali ke Pengaturan",
+        timeLabel: "Waktu",
+        dictTitle: "Kamus Ringkas",
+        dictPlaceholder: "Cari kanji, hiragana, arti...",
+        pK2F: "Pilih cara baca hiragana (furigana) yang benar:",
+        pF2K: "Pilih penulisan kanji yang tepat:",
+        pJ2M: "Apa arti dari kosakata berikut?",
+        pM2J: "Pilih kosakata Jepang yang memiliki arti:",
+        pBlank1: "Pilih kata yang tepat untuk melengkapi bagian kosong:",
+        pBlankN: (n) => `Pilih ${n} kata berurutan yang tepat untuk melengkapi kalimat:`
+      },
+      en: {
+        appSub: "419 Entries · Hajimete no Nihongo",
+        setupTitle: "Quiz Settings",
+        setupDesc: "Choose chapter, question type, direction, and quiz length.",
+        openDict: "📖 Vocab Browser",
+        chapterLabel: "Select Chapter",
+        chAll: "All (Ch 1–3)",
+        typeLabel: "Question Type",
+        mixedTitle: "Mixed",
+        mixedDesc: "Kanji, Meaning & Fill-in-the-blank combined",
+        kanjiTitle: "Kanji ↔ Furigana",
+        kanjiDesc: "Choose reading or kanji direction",
+        meaningTitle: "Vocab ↔ Meaning",
+        meaningDesc: "Choose Japanese or meaning direction",
+        blankTitle: "Fill in the Blank",
+        blankDesc: "Complete 1–3 blanks in a sentence",
+        dirLabel: "Choose Direction",
+        both: "Mixed (Both)",
+        j2m: "Kanji/Furigana → Meaning",
+        m2j: "Meaning → Kanji/Furigana",
+        blankCountLabel: "Number of Blanks",
+        choiceLabel: "Multiple Choice Options",
+        totalLabel: "Number of Questions",
+        startBtn: "Start Quiz",
+        stripCloze: "Multi-Blank Bank: 60 sentences",
+        backBtn: "← Settings",
+        qLabel: "Question",
+        scoreLabel: "Score",
+        hintShow: "Show Translation",
+        hintHide: "Hide Translation",
+        kbdHint: "Shortcuts: press 1–5 to answer, Enter for next",
+        nextBtn: "Next Question",
+        finishBtn: "View Summary",
+        okMsg: "✓ Correct!",
+        errMsg: "✕ Not quite right",
+        yourAns: "Your Answer:",
+        correctAns: "Correct Answer:",
+        reviewTitle: "Answer Review",
+        revAll: "All",
+        revWrong: "Wrong Only",
+        retryBtn: "Practice Again",
+        retryWrongBtn: "Retry Missed",
+        sumSetupBtn: "Back to Settings",
+        timeLabel: "Time",
+        dictTitle: "Vocab Browser",
+        dictPlaceholder: "Search kanji, reading, meaning...",
+        pK2F: "Choose the correct hiragana reading (furigana):",
+        pF2K: "Choose the correct kanji for this reading:",
+        pJ2M: "What is the meaning of this word?",
+        pM2J: "Choose the Japanese word that means:",
+        pBlank1: "Choose the best word to fill in the blank:",
+        pBlankN: (n) => `Choose the ${n} words in order to complete the sentence:`
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const t = (key) => I18N[state.lang][key];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickUnique(pool, correct, count) {
+      const out = [];
+      for (const item of shuffle(pool)) {
+        if (item && item !== correct && !out.includes(item)) out.push(item);
+        if (out.length >= count) break;
+      }
+      return out;
+    }
+
+    function getActiveVocab() {
+      if (state.chapter === "all") return VOCAB;
+      const c = Number(state.chapter);
+      return VOCAB.filter((v) => v.ch === c);
+    }
+
+    function getActiveCloze() {
+      if (state.chapter === "all") return CLOZE_BANK;
+      const c = Number(state.chapter);
+      return CLOZE_BANK.filter((q) => q.ch === c);
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem("jlpt_n4_ch13_prefs", JSON.stringify({
+          lang: state.lang,
+          dark: document.body.classList.contains("dark"),
+          chapter: state.chapter,
+          mode: state.mode,
+          kanjiDir: state.kanjiDir,
+          meaningDir: state.meaningDir,
+          blankCount: state.blankCount,
+          choiceCount: state.choiceCount,
+          totalQ: state.totalQ
+        }));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem("jlpt_n4_ch13_prefs");
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.lang) state.lang = p.lang;
+        if (p.dark) document.body.classList.add("dark");
+        if (p.chapter) state.chapter = p.chapter;
+        if (p.mode) state.mode = p.mode;
+        if (p.kanjiDir) state.kanjiDir = p.kanjiDir;
+        if (p.meaningDir) state.meaningDir = p.meaningDir;
+        if (p.blankCount) state.blankCount = Number(p.blankCount);
+        if (p.choiceCount) state.choiceCount = Number(p.choiceCount);
+        if (p.totalQ) state.totalQ = Number(p.totalQ);
+      } catch (e) {}
+    }
+
+    function showScreen(id) {
+      ["setupScreen", "quizScreen", "summaryScreen"].forEach((s) => $(s).classList.toggle("active", s === id));
+    }
+
+    function syncSubPanels() {
+      $("kanjiSubPanel").classList.toggle("visible", state.mode === "kanji");
+      $("meaningSubPanel").classList.toggle("visible", state.mode === "meaning");
+      $("blankSubPanel").classList.toggle("visible", state.mode === "blank");
+    }
+
+    function applyUI() {
+      $("uiAppSub").textContent = t("appSub");
+      $("uiSetupTitle").textContent = t("setupTitle");
+      $("uiSetupDesc").textContent = t("setupDesc");
+      $("openDictBtn").textContent = t("openDict");
+      $("uiChapterLabel").textContent = t("chapterLabel");
+      $("chBtnAll").textContent = t("chAll");
+      $("uiTypeLabel").textContent = t("typeLabel");
+      $("uiModeMixedTitle").textContent = t("mixedTitle");
+      $("uiModeMixedDesc").textContent = t("mixedDesc");
+      $("uiModeKanjiTitle").textContent = t("kanjiTitle");
+      $("uiModeKanjiDesc").textContent = t("kanjiDesc");
+      $("uiModeMeaningTitle").textContent = t("meaningTitle");
+      $("uiModeMeaningDesc").textContent = t("meaningDesc");
+      $("uiModeBlankTitle").textContent = t("blankTitle");
+      $("uiModeBlankDesc").textContent = t("blankDesc");
+      $("uiKanjiDirLabel").textContent = t("dirLabel");
+      $("kdirBoth").textContent = t("both");
+      $("uiMeanDirLabel").textContent = t("dirLabel");
+      $("mdirBoth").textContent = t("both");
+      $("mdirJ2M").textContent = t("j2m");
+      $("mdirM2J").textContent = t("m2j");
+      $("uiBlankCountLabel").textContent = t("blankCountLabel");
+      $("uiChoiceLabel").textContent = t("choiceLabel");
+      $("uiTotalLabel").textContent = t("totalLabel");
+      $("startBtn").textContent = t("startBtn");
+      $("uiStripCloze").textContent = t("stripCloze");
+      $("backSetupBtn").textContent = t("backBtn");
+      $("uiKbdHint").textContent = t("kbdHint");
+      $("uiReviewTitle").textContent = t("reviewTitle");
+      $("revAllBtn").textContent = t("revAll");
+      $("revWrongBtn").textContent = t("revWrong");
+      $("retryBtn").textContent = t("retryBtn");
+      $("retryWrongBtn").textContent = t("retryWrongBtn");
+      $("sumSetupBtn").textContent = t("sumSetupBtn");
+      $("dictTitle").textContent = `${t("dictTitle")} (${VOCAB.length})`;
+      $("dictSearch").placeholder = t("dictPlaceholder");
+
+      $("langIdBtn").classList.toggle("active", state.lang === "id");
+      $("langEnBtn").classList.toggle("active", state.lang === "en");
+      $("themeBtn").textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+
+      // Active button states
+      document.querySelectorAll("#chapterGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.ch === String(state.chapter)));
+      document.querySelectorAll("#modeGrid .mode-card").forEach((c) => c.classList.toggle("selected", c.dataset.mode === state.mode));
+      document.querySelectorAll("#kanjiDirGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.kdir === state.kanjiDir));
+      document.querySelectorAll("#meaningDirGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.mdir === state.meaningDir));
+      document.querySelectorAll("#blankCountGroup .seg-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.blank) === state.blankCount));
+      document.querySelectorAll("#choiceCountGroup .seg-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.choices) === state.choiceCount));
+
+      $("blankCountBadge").textContent = String(state.blankCount);
+      $("choiceCountBadge").textContent = String(state.choiceCount);
+      $("totalQBadge").textContent = String(state.totalQ);
+      $("totalQSlider").value = String(state.totalQ);
+      $("chapterPoolBadge").textContent = String(getActiveVocab().length);
+      syncSubPanels();
+
+      if ($("quizScreen").classList.contains("active") && state.questions.length) {
+        updateActiveQuizLanguage();
+      }
+      if ($("summaryScreen").classList.contains("active")) {
+        renderReviewList();
+      }
+    }
+
+    // =========================================================================
+    // 4. QUESTION GENERATORS
+    // =========================================================================
+    const CIRCLED = ["①", "②", "③"];
+
+    function makeKanjiQ(pool, usedSet) {
+      const kanjiPool = pool.filter((v) => v.k !== v.r && KANJI_RE.test(v.k));
+      const avail = kanjiPool.filter((v) => !usedSet.has(v.k + v.r));
+      const item = shuffle(avail.length ? avail : kanjiPool)[0];
+      usedSet.add(item.k + item.r);
+
+      const dir = state.mode === "kanji" && state.kanjiDir !== "both"
+        ? state.kanjiDir
+        : (Math.random() < 0.5 ? "k2f" : "f2k");
+
+      const needed = state.choiceCount - 1;
+      if (dir === "k2f") {
+        const distractors = pickUnique(kanjiPool.map((v) => v.r), item.r, needed);
+        return {
+          kind: "kanji", dir: "k2f", ch: item.ch, badge: "KANJI → FURIGANA",
+          main: item.k, subReading: "", cue: null,
+          options: shuffle([item.r, ...distractors]),
+          correct: item.r, vocab: item
+        };
+      } else {
+        // Avoid identical-reading homophones as wrong choices
+        const safePool = kanjiPool.filter((v) => v.r !== item.r || v.k === item.k).map((v) => v.k);
+        const distractors = pickUnique(safePool, item.k, needed);
+        const cueObj = HOMOPHONE_CUE[item.k] || null;
+        return {
+          kind: "kanji", dir: "f2k", ch: item.ch, badge: "HIRAGANA → KANJI",
+          main: item.r, subReading: "", cue: cueObj,
+          options: shuffle([item.k, ...distractors]),
+          correct: item.k, vocab: item
+        };
+      }
+    }
+
+    function makeMeaningQ(pool, usedSet) {
+      const avail = pool.filter((v) => !usedSet.has("m:" + v.k + v.r));
+      const item = shuffle(avail.length ? avail : pool)[0];
+      usedSet.add("m:" + item.k + v.r);
+
+      const dir = state.mode === "meaning" && state.meaningDir !== "both"
+        ? state.meaningDir
+        : (Math.random() < 0.5 ? "j2m" : "m2j");
+
+      const needed = state.choiceCount - 1;
+      const fmtJp = (v) => (v.k !== v.r ? `${v.k}（${v.r}）` : v.k);
+      const meanKey = state.lang === "id" ? "id" : "en";
+
+      if (dir === "j2m") {
+        const distractors = pickUnique(pool.map((v) => v[meanKey]), item[meanKey], needed);
+        const optObjs = shuffle([item, ...distractors.map((txt) => pool.find((v) => v[meanKey] === txt))]);
+        return {
+          kind: "meaning", dir: "j2m", ch: item.ch, badge: "VOCAB → MEANING",
+          main: item.k, subReading: item.k !== item.r ? item.r : "",
+          options: optObjs.map((o) => ({ id: o.id, en: o.en, key: o.k + "|" + o.r })),
+          correctKey: item.k + "|" + item.r,
+          vocab: item
+        };
+      } else {
+        const distractors = pickUnique(pool.map(fmtJp), fmtJp(item), needed);
+        return {
+          kind: "meaning", dir: "m2j", ch: item.ch, badge: "MEANING → VOCAB",
+          main: item[meanKey], subReading: "",
+          options: shuffle([fmtJp(item), ...distractors]),
+          correct: fmtJp(item),
+          vocab: item
+        };
+      }
+    }
+
+    function makeClozeQ(clozePool, usedCloze, forcedBlank) {
+      const bCount = forcedBlank || [1, 2, 3][Math.floor(Math.random() * 3)];
+      const avail = clozePool.filter((c) => !usedCloze.has(c.t));
+      const item = shuffle(avail.length ? avail : clozePool)[0];
+      usedCloze.add(item.t);
+
+      // Choose which indices of [0,1,2] to hide (sorted left-to-right)
+      const hiddenIdx = shuffle([0, 1, 2]).slice(0, bCount).sort((a, b) => a - b);
+
+      // Build display sentence with circled numbered blanks
+      let display = item.t;
+      [0, 1, 2].forEach((i) => {
+        const pos = hiddenIdx.indexOf(i);
+        if (pos !== -1) {
+          display = display.replace(`{${i}}`, `[[${CIRCLED[pos]}]]`);
+        } else {
+          display = display.replace(`{${i}}`, item.b[i].a);
+        }
+      });
+
+      const fullSentence = item.t.replace("{0}", item.b[0].a).replace("{1}", item.b[1].a).replace("{2}", item.b[2].a);
+      const answers = hiddenIdx.map((i) => item.b[i].a);
+      const correctStr = answers.join(", ");
+
+      // Generate plausible distractors
+      const needed = state.choiceCount - 1;
+      const distSet = new Set();
+      let tries = 0;
+      while (distSet.size < needed && tries < 60) {
+        tries++;
+        const cand = hiddenIdx.map((slotIdx) => {
+          const slot = item.b[slotIdx];
+          if (Math.random() < 0.72) {
+            return slot.p[Math.floor(Math.random() * slot.p.length)];
+          }
+          return slot.a;
+        }).join(", ");
+        if (cand !== correctStr) distSet.add(cand);
+      }
+
+      return {
+        kind: "blank", blankCount: bCount, ch: item.ch,
+        badge: `FILL IN THE BLANK (${bCount})`,
+        main: display,
+        fullSentence,
+        answers,
+        hintId: item.hId, hintEn: item.hEn,
+        expId: item.eId, expEn: item.eEn,
+        options: shuffle([correctStr, ...Array.from(distSet)]),
+        correct: correctStr
+      };
+    }
+
+    function buildQuiz(customQuestions) {
+      if (customQuestions) {
+        state.questions = shuffle(customQuestions);
+      } else {
+        const vPool = getActiveVocab();
+        const cPool = getActiveCloze();
+        const usedV = new Set();
+        const usedC = new Set();
+        const qs = [];
+
+        for (let i = 0; i < state.totalQ; i++) {
+          if (state.mode === "kanji") qs.push(makeKanjiQ(vPool, usedV));
+          else if (state.mode === "meaning") qs.push(makeMeaningQ(vPool, usedV));
+          else if (state.mode === "blank") qs.push(makeClozeQ(cPool, usedC, state.blankCount));
+          else {
+            const m = i % 3;
+            if (m === 0) qs.push(makeKanjiQ(vPool, usedV));
+            else if (m === 1) qs.push(makeMeaningQ(vPool, usedV));
+            else qs.push(makeClozeQ(cPool, usedC, null));
+          }
+        }
+        state.questions = shuffle(qs);
+      }
+      state.idx = 0;
+      state.score = 0;
+      state.history = [];
+      state.answered = false;
+      state.startTime = Date.now();
+    }
+
+    // =========================================================================
+    // 5. RENDER QUIZ & EXPLANATION
+    // =========================================================================
+    function formatBlankHTML(str) {
+      return str.replace(/\[\[(.*?)\]\]/g, '<span class="blank-slot">$1</span>');
+    }
+
+    function getPromptText(q) {
+      if (q.kind === "kanji") return q.dir === "k2f" ? t("pK2F") : t("pF2K");
+      if (q.kind === "meaning") return q.dir === "j2m" ? t("pJ2M") : t("pM2J");
+      return q.blankCount === 1 ? t("pBlank1") : t("pBlankN")(q.blankCount);
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.idx];
+      state.answered = false;
+
+      $("uiProgressText").textContent = `${t("qLabel")} ${state.idx + 1} / ${state.questions.length}`;
+      $("uiScoreBadge").textContent = `${t("scoreLabel")}: ${state.score}`;
+      $("progressFill").style.width = `${(state.idx / state.questions.length) * 100}%`;
+
+      $("qTypeBadge").textContent = q.badge;
+      $("qChBadge").textContent = `Ch ${q.ch}`;
+      $("qPrompt").textContent = getPromptText(q);
+
+      const mainEl = $("qMain");
+      const subEl = $("qSubReading");
+      const cueEl = $("qCue");
+      const hintArea = $("hintArea");
+
+      subEl.style.display = "none";
+      cueEl.style.display = "none";
+      hintArea.style.display = "none";
+
+      if (q.kind === "blank") {
+        mainEl.className = "q-main sentence";
+        mainEl.innerHTML = formatBlankHTML(q.main);
+        hintArea.style.display = "flex";
+        $("hintText").textContent = state.lang === "id" ? q.hintId : q.hintEn;
+        $("hintText").classList.remove("show");
+        $("hintBtn").textContent = t("hintShow");
+      } else {
+        mainEl.className = "q-main";
+        if (q.kind === "meaning" && q.dir === "m2j") {
+          mainEl.textContent = state.lang === "id" ? q.vocab.id : q.vocab.en;
+        } else {
+          mainEl.textContent = q.main;
+        }
+        if (q.subReading) {
+          subEl.textContent = q.subReading;
+          subEl.style.display = "block";
+        }
+        if (q.cue) {
+          cueEl.textContent = `(${state.lang === "id" ? q.cue.id : q.cue.en})`;
+          cueEl.style.display = "block";
+        }
+      }
+
+      const list = $("optionsList");
+      list.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        const isObj = typeof opt === "object";
+        const label = isObj ? opt[state.lang] : opt;
+        btn.dataset.val = isObj ? opt.key : opt;
+        btn.innerHTML = `<span class="opt-num">${i + 1}</span><span class="opt-text">${label}</span>`;
+        btn.addEventListener("click", () => handleAnswer(btn));
+        list.appendChild(btn);
+      });
+
+      $("expBox").classList.remove("show");
+      $("nextBtn").style.display = "none";
+    }
+
+    function updateActiveQuizLanguage() {
+      const q = state.questions[state.idx];
+      $("uiProgressText").textContent = `${t("qLabel")} ${state.idx + 1} / ${state.questions.length}`;
+      $("uiScoreBadge").textContent = `${t("scoreLabel")}: ${state.score}`;
+      $("qPrompt").textContent = getPromptText(q);
+      if (q.kind === "meaning" && q.dir === "m2j") {
+        $("qMain").textContent = state.lang === "id" ? q.vocab.id : q.vocab.en;
+      }
+      if (q.kind === "meaning" && q.dir === "j2m") {
+        $("optionsList").querySelectorAll(".opt-btn").forEach((btn, i) => {
+          btn.querySelector(".opt-text").textContent = q.options[i][state.lang];
+        });
+      }
+      if (q.kind === "kanji" && q.cue) {
+        $("qCue").textContent = `(${state.lang === "id" ? q.cue.id : q.cue.en})`;
+      }
+      if (q.kind === "blank") {
+        $("hintText").textContent = state.lang === "id" ? q.hintId : q.hintEn;
+        $("hintBtn").textContent = $("hintText").classList.contains("show") ? t("hintHide") : t("hintShow");
+      }
+      if (state.answered) {
+        $("nextBtn").textContent = state.idx === state.questions.length - 1 ? t("finishBtn") : t("nextBtn");
+      }
+    }
+
+    function handleAnswer(btnEl) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.idx];
+      const chosenVal = btnEl.dataset.val;
+      const correctVal = (q.kind === "meaning" && q.dir === "j2m") ? q.correctKey : q.correct;
+      const isOk = chosenVal === correctVal;
+      if (isOk) state.score++;
+
+      $("uiScoreBadge").textContent = `${t("scoreLabel")}: ${state.score}`;
+      $("progressFill").style.width = `${((state.idx + 1) / state.questions.length) * 100}%`;
+
+      $("optionsList").querySelectorAll(".opt-btn").forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.val === correctVal) b.classList.add("correct");
+      });
+      if (!isOk) btnEl.classList.add("wrong");
+
+      const expHead = $("expHead");
+      expHead.className = `exp-head ${isOk ? "ok" : "err"}`;
+      expHead.textContent = isOk ? t("okMsg") : t("errMsg");
+
+      let html = "";
+      let userText = btnEl.querySelector(".opt-text").textContent;
+      let rightText = correctVal;
+
+      if (q.kind === "blank") {
+        const trans = state.lang === "id" ? q.hintId : q.hintEn;
+        const expNote = state.lang === "id" ? q.expId : q.expEn;
+        const slotsLine = q.answers.map((a, i) => `${CIRCLED[i]} <strong>${a}</strong>`).join(" &nbsp; ");
+        html = `
+          <div>${slotsLine}</div>
+          <div class="exp-jp filled">${q.fullSentence}</div>
+          <div>${trans}</div>
+          <div class="exp-note">${expNote}</div>
+        `;
+      } else {
+        const v = q.vocab;
+        if (q.kind === "meaning" && q.dir === "j2m") rightText = v[state.lang];
+        const mean = state.lang === "id" ? v.id : v.en;
+        const exTrans = state.lang === "id" ? v.jpId : v.jpEn;
+        const note = state.lang === "id" ? v.noteId : v.noteEn;
+        html = `
+          <div><strong>${v.k}</strong> ${v.k !== v.r ? `（${v.r}）` : ""} — <strong>${mean}</strong> <span class="tag">Ch ${v.ch}</span></div>
+          <div class="exp-jp">${v.jp}</div>
+          <div>${exTrans}</div>
+          ${note ? `<div class="exp-note">${note}</div>` : ""}
+        `;
+      }
+
+      $("expBody").innerHTML = html;
+      $("expBox").classList.add("show");
+
+      state.history.push({
+        num: state.idx + 1,
+        qObj: q,
+        promptLabel: q.kind === "blank" ? q.main.replace(/\[\[(.*?)\]\]/g, "$1") : $("qMain").textContent,
+        badge: q.badge,
+        ch: q.ch,
+        userAnswer: userText,
+        correctAnswer: rightText,
+        isOk
+      });
+
+      const nextBtn = $("nextBtn");
+      nextBtn.textContent = state.idx === state.questions.length - 1 ? t("finishBtn") : t("nextBtn");
+      nextBtn.style.display = "inline-block";
+    }
+
+    // =========================================================================
+    // 6. SUMMARY SCREEN
+    // =========================================================================
+    function showSummary() {
+      const total = state.questions.length;
+      const pct = Math.round((state.score / total) * 100);
+      const sec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+
+      $("sumPct").textContent = `${pct}%`;
+      $("sumRank").textContent =
+        pct === 100 ? "完璧! (Kanpeki!)" :
+        pct >= 80 ? "すごい! (Sugoi!)" :
+        pct >= 60 ? "いい調子! (Ii Choushi!)" : "もう少し! (Mou Sukoshi!)";
+      $("sumSub").textContent = `${state.score} / ${total} · ${t("timeLabel")}: ${mm}:${ss}`;
+
+      // Chapter accuracy chips
+      const byCh = {};
+      state.history.forEach((h) => {
+        if (!byCh[h.ch]) byCh[h.ch] = { ok: 0, all: 0 };
+        byCh[h.ch].all++;
+        if (h.isOk) byCh[h.ch].ok++;
+      });
+      $("sumStats").innerHTML = Object.keys(byCh).sort().map((ch) =>
+        `<span class="tag indigo">Ch ${ch}: ${byCh[ch].ok}/${byCh[ch].all}</span>`
+      ).join("");
+
+      const wrongCount = state.history.filter((h) => !h.isOk).length;
+      $("retryWrongBtn").style.display = wrongCount > 0 ? "inline-block" : "none";
+
+      state.reviewFilter = "all";
+      $("revAllBtn").classList.add("active");
+      $("revWrongBtn").classList.remove("active");
+      renderReviewList();
+      showScreen("summaryScreen");
+    }
+
+    function renderReviewList() {
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const items = state.reviewFilter === "wrong"
+        ? state.history.filter((h) => !h.isOk)
+        : state.history;
+
+      items.forEach((h) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${h.isOk ? "ok" : "err"}`;
+        div.innerHTML = `
+          <div class="review-top">
+            <span>#${h.num} · ${h.badge} · Ch ${h.ch}</span>
+            <span style="color:${h.isOk ? "var(--ok)" : "var(--err)"}">${h.isOk ? "✓" : "✕"}</span>
+          </div>
+          <div class="review-q">${h.promptLabel}</div>
+          <div class="review-ans">
+            <span>${t("yourAns")} <strong>${h.userAnswer}</strong></span>
+            ${!h.isOk ? `<span>${t("correctAns")} <strong>${h.correctAnswer}</strong></span>` : ""}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 7. VOCABULARY BROWSER MODAL
+    // =========================================================================
+    function renderDict() {
+      const q = $("dictSearch").value.trim().toLowerCase();
+      const chVal = $("dictChFilter").value;
+      const body = $("dictBody");
+      const filtered = VOCAB.filter((v) => {
+        if (chVal !== "all" && String(v.ch) !== chVal) return false;
+        if (!q) return true;
+        return v.k.toLowerCase().includes(q) ||
+               v.r.toLowerCase().includes(q) ||
+               v.id.toLowerCase().includes(q) ||
+               v.en.toLowerCase().includes(q);
+      });
+
+      body.innerHTML = filtered.slice(0, 150).map((v) => `
+        <div class="dict-row">
+          <div class="dict-top">
+            <div><span class="dict-word">${v.k}</span>${v.k !== v.r ? `<span class="dict-read">${v.r}</span>` : ""}</div>
+            <span class="tag">Ch ${v.ch}</span>
+          </div>
+          <div class="dict-mean">${state.lang === "id" ? v.id : v.en}</div>
+          <div class="dict-ex">${v.jp} — ${state.lang === "id" ? v.jpId : v.jpEn}</div>
+        </div>
+      `).join("") || `<div style="text-align:center;color:var(--text-muted);padding:20px;">Tidak ditemukan / No results</div>`;
+    }
+
+    // =========================================================================
+    // 8. EVENTS
+    // =========================================================================
+    $("langIdBtn").addEventListener("click", () => { state.lang = "id"; savePrefs(); applyUI(); });
+    $("langEnBtn").addEventListener("click", () => { state.lang = "en"; savePrefs(); applyUI(); });
+    $("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      savePrefs();
+      applyUI();
+    });
+
+    document.querySelectorAll("#chapterGroup .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.chapter = b.dataset.ch; savePrefs(); applyUI(); });
+    });
+
+    document.querySelectorAll("#modeGrid .mode-card").forEach((c) => {
+      c.addEventListener("click", () => { state.mode = c.dataset.mode; savePrefs(); applyUI(); });
+    });
+
+    document.querySelectorAll("#kanjiDirGroup .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.kanjiDir = b.dataset.kdir; savePrefs(); applyUI(); });
+    });
+
+    document.querySelectorAll("#meaningDirGroup .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.meaningDir = b.dataset.mdir; savePrefs(); applyUI(); });
+    });
+
+    document.querySelectorAll("#blankCountGroup .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.blankCount = Number(b.dataset.blank); savePrefs(); applyUI(); });
+    });
+
+    document.querySelectorAll("#choiceCountGroup .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.choiceCount = Number(b.dataset.choices); savePrefs(); applyUI(); });
+    });
+
+    $("totalQSlider").addEventListener("input", (e) => {
+      state.totalQ = Number(e.target.value);
+      $("totalQBadge").textContent = String(state.totalQ);
+      savePrefs();
+    });
+
+    $("startBtn").addEventListener("click", () => {
+      buildQuiz();
+      showScreen("quizScreen");
+      renderQuestion();
+    });
+
+    $("backSetupBtn").addEventListener("click", () => showScreen("setupScreen"));
+    $("sumSetupBtn").addEventListener("click", () => showScreen("setupScreen"));
+    $("retryBtn").addEventListener("click", () => {
+      buildQuiz();
+      showScreen("quizScreen");
+      renderQuestion();
+    });
+    $("retryWrongBtn").addEventListener("click", () => {
+      const missed = state.history.filter((h) => !h.isOk).map((h) => h.qObj);
+      if (!missed.length) return;
+      buildQuiz(missed);
+      showScreen("quizScreen");
+      renderQuestion();
+    });
+
+    $("hintBtn").addEventListener("click", () => {
+      const shown = $("hintText").classList.toggle("show");
+      $("hintBtn").textContent = shown ? t("hintHide") : t("hintShow");
+    });
+
+    $("nextBtn").addEventListener("click", () => {
+      if (state.idx < state.questions.length - 1) {
+        state.idx++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    $("revAllBtn").addEventListener("click", () => {
+      state.reviewFilter = "all";
+      $("revAllBtn").classList.add("active");
+      $("revWrongBtn").classList.remove("active");
+      renderReviewList();
+    });
+
+    $("revWrongBtn").addEventListener("click", () => {
+      state.reviewFilter = "wrong";
+      $("revWrongBtn").classList.add("active");
+      $("revAllBtn").classList.remove("active");
+      renderReviewList();
+    });
+
+    // Keyboard shortcuts (1-5, Enter)
+    document.addEventListener("keydown", (e) => {
+      if (!$("quizScreen").classList.contains("active")) return;
+      if ($("dictModal").classList.contains("open")) return;
+      if (e.key >= "1" && e.key <= "5" && !state.answered) {
+        const idx = Number(e.key) - 1;
+        const btns = $("optionsList").querySelectorAll(".opt-btn");
+        if (btns[idx]) btns[idx].click();
+      } else if (e.key === "Enter" && state.answered) {
+        $("nextBtn").click();
+      }
+    });
+
+    // Dict Modal
+    $("openDictBtn").addEventListener("click", () => {
+      $("dictModal").classList.add("open");
+      renderDict();
+      $("dictSearch").focus();
+    });
+    $("closeDictBtn").addEventListener("click", () => $("dictModal").classList.remove("open"));
+    $("dictModal").addEventListener("click", (e) => {
+      if (e.target === $("dictModal")) $("dictModal").classList.remove("open");
+    });
+    $("dictSearch").addEventListener("input", renderDict);
+    $("dictChFilter").addEventListener("change", renderDict);
+
+    // Init
+    loadPrefs();
+    applyUI();
+  </script>
+</body>
+</html>
